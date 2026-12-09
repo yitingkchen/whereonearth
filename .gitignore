@@ -1,0 +1,4 @@
+# Redundant source WMV videos (web-playable H.264 MP4s are tracked instead)
+assets/videos/*.wmv
+.DS_Store
+Thumbs.db

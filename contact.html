@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="earth-genome">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contact — Where On Earth</title>
+  <meta name="description" content="Contact lead researcher Yiting (Kay) Chen for research partnerships, journalist inquiries, dataset access, or NGO collaboration." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <nav class="sticky-nav is-pinned">
+    <a class="nav-brand" href="index.html">
+      <span class="nav-brand-dot"></span>
+      <span>whereonearth.fashion</span>
+    </a>
+
+    <div class="nav-mobile-actions">
+      <a class="btn-cta-nav" href="report.html">📍 Share Field Photos</a>
+      <button class="nav-toggle" type="button" aria-label="Toggle navigation menu" onclick="toggleMobileNav(this)">☰</button>
+    </div>
+
+    <div class="nav-links">
+      <a class="nav-link" href="index.html#section-about">About</a>
+      <a class="nav-link" href="index.html#section-atacama">The Atacama</a>
+      <a class="nav-link" href="index.html#section-challenges">Open Challenges</a>
+      <a class="nav-link active" href="contact.html">Contact</a>
+      <a class="btn-cta-nav" href="report.html">
+        <span>📍 Share Field Photos</span>
+      </a>
+    </div>
+  </nav>
+
+  <header class="report-header">
+    <div class="cp-container">
+      <span class="cp-section-num mono">Page 03 // Contact &amp; Collaboration</span>
+      <h1 style="font-size: clamp(1.8rem, 3.5vw, 2.75rem); margin: 0.4rem 0 0.75rem;">
+        Get in Touch
+      </h1>
+      <p style="max-width: 780px; color: var(--text-secondary); font-size: 1.05rem;">
+        For research partnerships, journalist inquiries, dataset access, or local NGO collaboration.
+      </p>
+    </div>
+  </header>
+
+  <main class="cp-container" style="padding-top: 3rem; padding-bottom: 5rem;">
+    <div class="contact-grid">
+      <div>
+        <span class="cp-card-tag mono">Lead Researcher</span>
+        <h3 style="font-size: 1.35rem; margin: 0.4rem 0 0.75rem;">Yiting (Kay) Chen</h3>
+        <p style="color: var(--text-secondary); font-size: 0.95rem; margin-bottom: 1.5rem;">
+          Questions about the Google Earth Engine Random Forest pipeline, spectral unmixing methodology, or high-resolution CV validation datasets? Send a message using the form or reach out via GitHub.
+        </p>
+        <div class="contact-meta-list mono">
+          <div>🌐 PROJECT: whereonearth.fashion</div>
+          <div>🛰️ REPO: <a id="link-github-repo" href="https://github.com/yitingkchen/gee-atacama-detect" target="_blank" rel="noopener noreferrer">yitingkchen/gee-atacama-detect ↗</a></div>
+          <div>📍 FOCUS: Iquique / Alto Hospicio, Chile</div>
+        </div>
+      </div>
+
+      <form id="contact-form" onsubmit="handleContactSubmit(event)">
+        <!-- Anti-spam honeypot (hidden from human visitors, catches bots) -->
+        <div class="honeypot-field" aria-hidden="true">
+          <label for="contact-website">Leave this field empty</label>
+          <input type="text" id="contact-website" name="_gotcha" tabindex="-1" autocomplete="off" />
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="contact-name">Your Name</label>
+          <input type="text" id="contact-name" name="name" class="form-input" placeholder="Dr. Jane Doe / Local Observer" required />
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="contact-email">Email Address</label>
+          <input type="email" id="contact-email" name="email" class="form-input" placeholder="you@organization.org" required />
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="contact-message">Message</label>
+          <textarea id="contact-message" name="message" class="form-textarea" rows="5" placeholder="Tell us about your inquiry or research interest..." required></textarea>
+        </div>
+
+        <div id="turnstile-container" style="margin-bottom: 1rem;"></div>
+
+        <button type="submit" class="btn-cta-nav" style="padding: 0.75rem 1.4rem; font-size: 0.92rem;">
+          Send Message →
+        </button>
+        <p id="contact-status" class="mono" style="display: none; margin-top: 0.75rem; font-size: 0.82rem;"></p>
+      </form>
+    </div>
+  </main>
+
+  <footer class="site-footer mono">
+    <div>WHEREONEARTH.FASHION // ATACAMA TEXTILE WASTE OBSERVATORY — YITING (KAY) CHEN</div>
+    <div>POWERED BY GOOGLE EARTH ENGINE &amp; KOBOTOOLBOX</div>
+  </footer>
+
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

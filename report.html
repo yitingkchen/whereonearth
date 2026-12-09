@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="earth-genome">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Share Ground-Truth Photos — Where On Earth</title>
+  <meta name="description" content="Submit geo-tagged ground photos of textile waste dump sites to calibrate satellite detections in the Atacama Desert and worldwide." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <nav class="sticky-nav is-pinned">
+    <a class="nav-brand" href="index.html">
+      <span class="nav-brand-dot"></span>
+      <span>whereonearth.fashion</span>
+    </a>
+
+    <div class="nav-mobile-actions">
+      <a class="btn-cta-nav" href="report.html">📍 Share Field Photos</a>
+      <button class="nav-toggle" type="button" aria-label="Toggle navigation menu" onclick="toggleMobileNav(this)">☰</button>
+    </div>
+
+    <div class="nav-links">
+      <a class="nav-link" href="index.html#section-about">About</a>
+      <a class="nav-link" href="index.html#section-atacama">The Atacama</a>
+      <a class="nav-link" href="index.html#section-challenges">Open Challenges</a>
+      <a class="nav-link" href="contact.html">Contact</a>
+      <a class="btn-cta-nav" href="report.html">
+        <span>📍 Share Field Photos</span>
+      </a>
+    </div>
+  </nav>
+
+  <header class="report-header">
+    <div class="cp-container">
+      <span class="cp-section-num mono">Page 02 // Crowdsource Ground-Truth Portal (GEE App 2 + KoboToolbox)</span>
+      <h1 style="font-size: clamp(1.8rem, 3.5vw, 2.75rem); margin: 0.4rem 0 0.75rem;">
+        Share Ground-Truth Photos
+      </h1>
+      <p style="max-width: 780px; color: var(--text-secondary); font-size: 1.05rem;">
+        Pin the exact location on the map, attach a field photograph, and submit. Submissions feed directly into our KoboToolbox ground-truth database to validate satellite detections—both in the Atacama Desert and worldwide.
+      </p>
+    </div>
+  </header>
+
+  <main class="cp-container">
+    <div class="kobo-layout">
+
+      <!-- Left Column: GEE App 2 + KoboToolbox Form -->
+      <div class="kobo-form-card">
+        <div class="kobo-badge-row">
+          <div>
+            <span class="mono" style="font-size: 0.75rem; color: var(--accent-cta); text-transform: uppercase;">
+              Field Observation Entry
+            </span>
+            <h2 id="report-panel-title" style="font-size: 1.35rem; margin-top: 0.2rem;">2026 Potential Dumps Map (GEE App 2)</h2>
+          </div>
+
+          <div class="map-controls-bar">
+            <div class="map-mode-pills">
+              <button class="map-mode-pill" id="btn-report-app2" onclick="setReportMode('app2')">
+                2026 Potential Dumps Map (GEE App 2)
+              </button>
+              <button class="map-mode-pill active" id="btn-report-kobo" onclick="setReportMode('kobo')">
+                Direct KoboToolbox Form
+              </button>
+            </div>
+            <a id="link-report-external" href="#" target="_blank" rel="noopener noreferrer" class="btn-outline-sm mono">
+              Open in New Tab ↗
+            </a>
+          </div>
+        </div>
+
+        <!-- Panel A: GEE App 2 ("Submit a Dump") -->
+        <div id="report-app2-panel">
+          <iframe
+            id="app2-live-iframe"
+            class="kobo-embed-frame"
+            src="about:blank"
+            title="GEE App 2 — Potential 2026 Dumps Map"
+            style="display: none;"
+            allowfullscreen
+          ></iframe>
+
+          <div id="app2-pending-notice" class="app2-pending-box">
+            <span class="mono" style="color: var(--accent-cta); font-size: 0.78rem;">GEE APP 2 // PENDING PUBLISH URL</span>
+            <h3>2026 Potential Dumps Map Not Linked Yet</h3>
+            <p style="font-size: 0.9rem; color: var(--text-secondary); max-width: 520px;">
+              Publish <code>Oct-updated/gee_apps/app2_submit_dump.js</code> from the GEE Code Editor and paste its <code>.earthengine.app</code> URL into <code>APP2_SUBMIT_DUMP_URL</code> in <code>config.js</code>.
+            </p>
+            <button type="button" class="btn-cta-nav" onclick="setReportMode('kobo')">
+              Use Direct KoboToolbox Form Now →
+            </button>
+          </div>
+        </div>
+
+        <!-- Panel B: Direct KoboToolbox Enketo Form -->
+        <div id="report-kobo-panel" style="display: none;">
+          <iframe
+            id="kobo-live-iframe"
+            class="kobo-embed-frame"
+            src="about:blank"
+            title="KoboToolbox Dump Site Report Form"
+          ></iframe>
+        </div>
+      </div>
+
+      <!-- Right Sidebar: Instructions & Context -->
+      <aside style="display: flex; flex-direction: column; gap: 1.5rem;">
+        <div class="cp-card" style="border: 1px solid var(--border-hairline);">
+          <span class="cp-card-tag mono">How Reporting Works</span>
+          <h3>Two Ways to Submit</h3>
+          <p>
+            1. <strong>Via GEE App 2:</strong> Inspect yellow/red potential 2026 dump clusters on satellite imagery, click a spot to drop a pin, and open the Kobo form with <code>Map_click</code> pre-filled.<br /><br />
+            2. <strong>Direct Form:</strong> Click anywhere on the map inside the KoboToolbox form to set <code>Map_click</code>, attach <strong>Photo 1</strong>, and submit.
+          </p>
+        </div>
+
+        <div class="cp-card" style="border: 1px solid var(--border-hairline);">
+          <span class="cp-card-tag mono">Global Submissions Welcome</span>
+          <h3>Outside the Atacama?</h3>
+          <p>
+            You are welcome to report textile or clothing dump sites outside the Atacama project area, or in another region or country. Please include extra context in the comment field.
+          </p>
+        </div>
+
+        <div class="cp-card" style="border: 1px solid var(--border-hairline);">
+          <span class="cp-card-tag mono">Satellite Calibration</span>
+          <h3>Why Ground Photos Matter</h3>
+          <p>
+            A single geo-located ground photo allows us to verify whether a spectral anomaly detected by Sentinel-2 is newly dumped synthetic clothing, a burn scar, or construction debris—directly improving our training polygons.
+          </p>
+        </div>
+      </aside>
+
+    </div>
+  </main>
+
+  <footer class="site-footer mono">
+    <div>WHEREONEARTH.FASHION // ATACAMA TEXTILE WASTE OBSERVATORY — YITING (KAY) CHEN</div>
+    <div>POWERED BY GOOGLE EARTH ENGINE &amp; KOBOTOOLBOX</div>
+  </footer>
+
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

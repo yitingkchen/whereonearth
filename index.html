@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="earth-genome">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Where On Earth — Atacama Fast-Fashion Textile Waste Observatory</title>
+  <meta name="description" content="Tracking fast-fashion textile waste in the Atacama Desert from orbit using Sentinel-2 spectral unmixing, Sentinel-1 SAR, Google Earth Engine, and community ground-truth reporting." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- ========================================================================
+       PAGE 1: BANNER > ABOUT > THE ATACAMA > OPEN CHALLENGES
+       ======================================================================== -->
+  <div id="page-home" class="page-view active">
+
+    <!-- 1A. FULL-SCREEN BANNER (assets/landing_banner_2026_Probability.jpeg) -->
+    <header class="hero" id="hero-banner">
+      <div class="hero-center">
+        <h1>Where on earth does discarded fashion go?</h1>
+        <p class="hero-subtitle">
+          Mapping where discarded clothing ends up—starting with a 10-year satellite baseline of Chile’s Atacama Desert.
+        </p>
+
+        <div class="hero-actions">
+          <a class="btn-cta-large" href="report.html">
+            <span>📍 Share Field Photos</span>
+            <span class="mono">→</span>
+          </a>
+          <a href="#section-atacama" class="btn-secondary-hero" onclick="navigateToSection('section-atacama'); return false;">
+            Explore The Atacama ↓
+          </a>
+        </div>
+      </div>
+
+      <div class="hero-thumbs-grid">
+        <figure class="hero-thumb-card" oncontextmenu="return false;" draggable="false">
+          <div class="hero-thumb-bg" role="img" aria-label="High-resolution satellite capture of Atacama textile dump corridor, June 2019" style="background-image: url('assets/SkyFi_264sVJHD-1_2019-06-21.webp');"></div>
+          <figcaption class="hero-thumb-credit mono">Imagery © 2019 Vantor / SkyFi</figcaption>
+        </figure>
+        <figure class="hero-thumb-card" oncontextmenu="return false;" draggable="false">
+          <div class="hero-thumb-bg" role="img" aria-label="High-resolution satellite capture of Atacama textile dump corridor, July 2019" style="background-image: url('assets/SkyFi_2619TAW5-1_2019-07-21.webp');"></div>
+          <figcaption class="hero-thumb-credit mono">Imagery © 2019 Vantor / SkyFi</figcaption>
+        </figure>
+        <figure class="hero-thumb-card" oncontextmenu="return false;" draggable="false">
+          <div class="hero-thumb-bg" role="img" aria-label="High-resolution satellite capture of Atacama textile dump corridor, May 2021" style="background-image: url('assets/SkyFi_26wHCqMG-1_2021-05-28.webp');"></div>
+          <figcaption class="hero-thumb-credit mono">Imagery © 2021 Vantor / SkyFi</figcaption>
+        </figure>
+        <figure class="hero-thumb-card" oncontextmenu="return false;" draggable="false">
+          <div class="hero-thumb-bg" role="img" aria-label="High-resolution satellite capture of Atacama textile dump corridor, July 2023" style="background-image: url('assets/SkyFi_2619NQT7-3_2023-07-02.webp');"></div>
+          <figcaption class="hero-thumb-credit mono">Imagery © 2023 Vantor / SkyFi</figcaption>
+        </figure>
+      </div>
+    </header>
+
+    <!-- 1B. STICKY NAVIGATION BAR -->
+    <nav class="sticky-nav" id="main-sticky-nav">
+      <a class="nav-brand" href="#hero-banner" onclick="switchPage('home'); return false;">
+        <span class="nav-brand-dot"></span>
+        <span>whereonearth.fashion</span>
+      </a>
+
+      <div class="nav-mobile-actions">
+        <a class="btn-cta-nav" href="report.html">📍 Share Field Photos</a>
+        <button class="nav-toggle" type="button" aria-label="Toggle navigation menu" onclick="toggleMobileNav(this)">☰</button>
+      </div>
+
+      <div class="nav-links">
+        <a class="nav-link" href="#section-about" onclick="navigateToSection('section-about'); return false;">About</a>
+        <a class="nav-link" href="#section-atacama" onclick="navigateToSection('section-atacama'); return false;">The Atacama</a>
+        <a class="nav-link" href="#section-challenges" onclick="navigateToSection('section-challenges'); return false;">Open Challenges</a>
+        <a class="nav-link" href="contact.html">Contact</a>
+        <a class="btn-cta-nav" href="report.html">
+          <span>📍 Share Field Photos</span>
+        </a>
+      </div>
+    </nav>
+
+    <!-- 1C. MAIN CONTENT -->
+    <main class="cp-container">
+
+      <!-- SECTION 01: ABOUT -->
+      <section class="cp-section" id="section-about">
+        <div class="cp-grid">
+          <aside class="cp-sidebar">
+            <span class="cp-section-num mono">01 / About</span>
+            <h2 class="cp-section-title">Why Track Textile Waste From Space?</h2>
+            <p class="cp-sidebar-note">
+              Alto Hospicio &amp; Iquique Region of Interest (ROI), Atacama Desert, Chile. Pipeline developed by Yiting (Kay) Chen.
+            </p>
+          </aside>
+
+          <div class="cp-content">
+            <p class="cp-lead">
+              Tens of thousands of metric tons of unsold and discarded fast-fashion garments arrive at the duty-free port of Iquique, Chile each year. What cannot be resold is frequently trucked into the hyper-arid Atacama Desert and dumped or burned in informal landfill corridors.
+            </p>
+
+            <div class="cp-two-col">
+              <p>
+                Traditional ground monitoring struggles to keep pace with shifting dump sites, seasonal burn pits, and dispersed illegal tipping across vast desert terrain. By harnessing open-access satellite constellations in <strong>Google Earth Engine (GEE)</strong>, this project establishes an automated, repeatable monitoring system that isolates synthetic textile signatures from surrounding desert regolith.
+              </p>
+              <p>
+                Rather than relying on optical color alone—which can confuse bright sand or salt flats with fabric piles—our multi-modal Random Forest pipeline fuses Constrained Linear Spectral Unmixing with radar surface roughness and elevation derivatives to track how individual dump sites expand, shift, or vanish over time.
+              </p>
+            </div>
+
+            <div class="cp-cards-grid">
+              <div class="cp-card">
+                <div>
+                  <span class="cp-card-tag mono">MULTI-MODAL // SENTINEL-1, SENTINEL-2 &amp; DEM</span>
+                  <h3>Color, Texture &amp; Terrain</h3>
+                </div>
+                <p>
+                  Combines Sentinel-2 optical bands (including short-wave infrared/SWIR), Sentinel-1 radar backscatter, and Copernicus DEM terrain data to separate synthetic fabric colors and rough, tangled piles from flat desert sand and slopes.
+                </p>
+              </div>
+
+              <div class="cp-card">
+                <div>
+                  <span class="cp-card-tag mono">EXCLUSION MASKS // BUILDINGS, ROADS &amp; MINES</span>
+                  <h3>Annual Building &amp; Terrain Masking</h3>
+                </div>
+                <p>
+                  Strips out steep slopes, water, mining zones, and year-by-year urban growth using Google Open Buildings, historical OpenStreetMap roads, and global mining maps so expanding neighborhoods and mine tailings aren't mistaken for waste.
+                </p>
+              </div>
+
+              <div class="cp-card">
+                <div>
+                  <span class="cp-card-tag mono">TEMPORAL FILTER // 8-MONTH MEDIAN COMPOSITES</span>
+                  <h3>Multi-Month Averaging</h3>
+                </div>
+                <p>
+                  Builds each annual map from eight months (May–December) of cloud-masked optical passes and merged ascending/descending radar orbits rather than a single snapshot, smoothing out weather, passing trucks, and sensor seams.
+                </p>
+              </div>
+            </div>
+
+            <div class="cp-figure-row">
+              <div
+                class="filter-compare"
+                id="filter-compare-slider"
+                style="--pos: 50%;"
+                role="slider"
+                tabindex="0"
+                aria-label="Before and after post-processing comparison"
+                aria-valuemin="0"
+                aria-valuemax="100"
+                aria-valuenow="50"
+              >
+                <img
+                  class="filter-compare-img"
+                  src="assets/after-filtering.webp"
+                  alt="Refined textile waste polygons after hex-grid persistence and secondary YOLO gate"
+                  draggable="false"
+                />
+                <img
+                  class="filter-compare-img filter-compare-before"
+                  src="assets/before-filtering.webp"
+                  alt="Raw GEE textile waste detections before hex-grid and YOLO filtering"
+                  draggable="false"
+                />
+
+                <span class="filter-compare-badge filter-badge-left mono">BEFORE FILTERING</span>
+                <span class="filter-compare-badge filter-badge-right mono">AFTER FILTERING</span>
+
+                <div class="filter-compare-divider" aria-hidden="true">
+                  <div class="filter-compare-handle">‹ ›</div>
+                </div>
+              </div>
+              <div class="cp-figure-caption">
+                <div>
+                  <span class="cp-card-tag mono">POST-PROCESSING // FALSE POSITIVE REDUCTION</span>
+                  <h3 style="margin: 0.4rem 0 0.6rem; font-size: 1.15rem;">Hex-Grid Persistence &amp; Secondary YOLO Gate</h3>
+                  <p style="font-size: 0.9rem; color: var(--text-secondary);">
+                    To filter out fleeting satellite anomalies and stray pixels, raw detections are evaluated across a hexagonal neighborhood grid rather than cut out pixel by pixel. Candidate zones must persist across consecutive years and be independently confirmed by a secondary convolutional neural network (YOLO)—trained to recognize the overhead visual pattern of dump piles—alongside historical road and mining masks before being smoothed into final polygons.
+                  </p>
+                </div>
+                <div class="mono" style="font-size: 0.76rem; color: var(--text-muted); border-top: 1px solid var(--border-hairline); padding-top: 0.75rem;">
+                  ROI: ALTO HOSPICIO, CHILE // TEMPORAL PERSISTENCE + 10M YOLO GATE
+                </div>
+              </div>
+            </div>
+
+            <div class="about-credits mono">
+              <div class="about-credits-label">DATA CREDITS &amp; ATTRIBUTIONS</div>
+              <p>
+                <strong>Base Data &amp; Masks:</strong> Copernicus Sentinel-1 &amp; Sentinel-2 (ESA); Copernicus DEM GLO-30; EC JRC / Google Global Surface Water v1.4; Google Open Buildings Temporal v1 (CC BY 4.0); Historical road network © OpenStreetMap contributors (ODbL); Global Mining Polygons v2, Maus et al. (CC BY 4.0).
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 02: THE ATACAMA -->
+      <section class="cp-section" id="section-atacama">
+        <div style="margin-bottom: 1.75rem;">
+          <span class="cp-section-num mono">02 / The Atacama (2017–2026)</span>
+          <h2 class="cp-section-title" style="font-size: clamp(1.75rem, 3vw, 2.3rem);">Ten Years of Spreading and Fragmenting Textile Waste</h2>
+          <p style="color: var(--text-secondary); max-width: 820px; font-size: 1rem; margin-top: 0.5rem;">
+            Aggregating annual 10m detections into a hexagonal spatial grid reveals how dumping activity shifts across the desert plateau—highlighting where legacy mega-dumps stabilize and where new perimeter corridors emerge.
+          </p>
+
+          <div class="atacama-stats-grid">
+            <div class="stat-item">
+              <div class="stat-value mono">51.4 ha</div>
+              <div class="stat-label">Active 2026 footprint (+90% since 2017)</div>
+            </div>
+            <div class="stat-item">
+              <div class="stat-value mono">79 → 170</div>
+              <div class="stat-label">Distinct dump patches (+115% fragmentation)</div>
+            </div>
+            <div class="stat-item">
+              <div class="stat-value mono">0.04 → 6.47 ha</div>
+              <div class="stat-label">Deep-desert growth (15–20 km from port)</div>
+            </div>
+            <div class="stat-item">
+              <div class="stat-value mono">92%</div>
+              <div class="stat-label">2026 dump zones persisting from prior years</div>
+            </div>
+          </div>
+
+          <div class="mobile-atacama-thumbs">
+            <figure class="hero-thumb-card" oncontextmenu="return false;" draggable="false">
+              <div class="hero-thumb-bg" role="img" aria-label="High-resolution satellite capture of Atacama textile dump corridor, June 2019" style="background-image: url('assets/SkyFi_264sVJHD-1_2019-06-21.webp');"></div>
+              <figcaption class="hero-thumb-credit mono">Imagery © 2019 Vantor / SkyFi</figcaption>
+            </figure>
+            <figure class="hero-thumb-card" oncontextmenu="return false;" draggable="false">
+              <div class="hero-thumb-bg" role="img" aria-label="High-resolution satellite capture of Atacama textile dump corridor, July 2019" style="background-image: url('assets/SkyFi_2619TAW5-1_2019-07-21.webp');"></div>
+              <figcaption class="hero-thumb-credit mono">Imagery © 2019 Vantor / SkyFi</figcaption>
+            </figure>
+            <figure class="hero-thumb-card" oncontextmenu="return false;" draggable="false">
+              <div class="hero-thumb-bg" role="img" aria-label="High-resolution satellite capture of Atacama textile dump corridor, May 2021" style="background-image: url('assets/SkyFi_26wHCqMG-1_2021-05-28.webp');"></div>
+              <figcaption class="hero-thumb-credit mono">Imagery © 2021 Vantor / SkyFi</figcaption>
+            </figure>
+            <figure class="hero-thumb-card" oncontextmenu="return false;" draggable="false">
+              <div class="hero-thumb-bg" role="img" aria-label="High-resolution satellite capture of Atacama textile dump corridor, July 2023" style="background-image: url('assets/SkyFi_2619NQT7-3_2023-07-02.webp');"></div>
+              <figcaption class="hero-thumb-credit mono">Imagery © 2023 Vantor / SkyFi</figcaption>
+            </figure>
+          </div>
+        </div>
+
+        <!-- Macro Spatial Dynamics Video + 10-Year Trend Table -->
+        <div class="atacama-subblock no-divider" id="atacama-trend">
+          <div class="trend-layout">
+            <div class="video-frame-card">
+              <video controls controlsList="nodownload" oncontextmenu="return false;" muted loop playsinline preload="metadata">
+                <source src="assets/videos/Atacama_Hex_Cell_Move_2017to2026.mp4" type="video/mp4" />
+                <source src="assets/videos/Atacama_Hex_Cell_Move_2017to2026.wmv" type="video/x-ms-wmv" />
+              </video>
+              <div class="video-caption-bar mono">
+                <span>HEX-CELL MIGRATION // 2017–2026</span>
+              </div>
+            </div>
+
+            <div class="cp-card" style="border: 1px solid var(--border-hairline);">
+              <div>
+                <span class="cp-card-tag mono">How to Read This Animation</span>
+                <h3>Hexagonal Persistence &amp; Drift</h3>
+                <p style="margin-top: 0.75rem;">
+                  Each hexagonal cell summarizes detected synthetic textile footprint density within the Alto Hospicio–Iquique study boundary for a given year between 2017 and 2026.
+                </p>
+                <p style="margin-top: 0.75rem;">
+                  Rather than remaining static, enforcement pressure, road access, and burn-pit clearing push active tipping outward along secondary desert tracks—creating a measurable spatial wave across the decade.
+                </p>
+              </div>
+              <div class="mono" style="font-size: 0.75rem; color: var(--text-muted); border-top: 1px solid var(--border-hairline); padding-top: 0.75rem;">
+                RESOLUTION: 10M GEE DETECTIONS // GRID: HEXAGONAL TREND
+              </div>
+            </div>
+          </div>
+
+          <div class="trend-table-wrap">
+            <table class="trend-table">
+              <thead>
+                <tr class="mono">
+                  <th>Year</th>
+                  <th>Total Footprint (m²)</th>
+                  <th>Dump Patches</th>
+                  <th>Active Hexes</th>
+                  <th>Median Hex Area (m²)</th>
+                  <th>Median Patch Spacing (m)</th>
+                </tr>
+              </thead>
+              <tbody class="mono">
+                <tr><td>2017</td><td>271,059</td><td>79</td><td>25</td><td>6,159.79</td><td>4.86</td></tr>
+                <tr><td>2018</td><td>349,019</td><td>115</td><td>28</td><td>7,790.37</td><td>9.50</td></tr>
+                <tr><td>2019</td><td>468,117</td><td>139</td><td>41</td><td>5,583.81</td><td>10.49</td></tr>
+                <tr><td>2020</td><td>414,289</td><td>149</td><td>46</td><td>2,977.94</td><td>10.49</td></tr>
+                <tr><td>2021</td><td>479,198</td><td>217</td><td>53</td><td>2,397.91</td><td>10.00</td></tr>
+                <tr><td>2022</td><td>547,858</td><td>206</td><td>56</td><td>2,767.10</td><td>10.00</td></tr>
+                <tr><td>2023</td><td>467,856</td><td>186</td><td>44</td><td>3,941.11</td><td>10.00</td></tr>
+                <tr><td>2024</td><td>519,368</td><td>155</td><td>47</td><td>2,749.48</td><td>10.00</td></tr>
+                <tr><td>2025</td><td>528,682</td><td>217</td><td>54</td><td>3,435.85</td><td>10.08</td></tr>
+                <tr><td>2026</td><td>513,851</td><td>170</td><td>48</td><td>3,537.35</td><td>10.08</td></tr>
+              </tbody>
+            </table>
+            <p class="trend-table-note mono">
+              <strong>Active Hexes:</strong> Number of uniform hexagonal grid cells containing at least one confirmed textile dump detection in that year. &nbsp;|&nbsp;
+              <strong>Median Hex Area (m²):</strong> Median detected waste area inside each occupied hex cell, reflecting local dump concentration. &nbsp;|&nbsp;
+              <strong>Median Patch Spacing (m):</strong> Median edge-to-edge distance to the nearest neighboring dump patch.
+            </p>
+          </div>
+        </div>
+
+        <!-- 02.A Year-to-Year Comparison (GEE App 1) -->
+        <div class="atacama-subblock no-divider" id="atacama-compare">
+          <div class="atacama-subhead">
+            <div class="atacama-subhead-copy">
+              <span class="cp-card-tag mono">02.A // Interactive Bitemporal Explorer</span>
+              <h3>Year-to-Year Comparison</h3>
+              <p>
+                Select any two years from 2017 to 2026 in the live Google Earth Engine Split-View App, drag the center divider, or use the Hotspot Navigator to jump directly to 7 major Atacama dump sites.
+              </p>
+            </div>
+          </div>
+
+          <div class="gee-iframe-container" id="split-map-iframe">
+            <iframe
+              id="gee-app-iframe"
+              src="about:blank"
+              title="Atacama Textile Waste Split-View App (2017–2026)"
+              allowfullscreen
+              loading="lazy"
+            ></iframe>
+          </div>
+
+          <div class="map-footnote mono">
+            <span>TIP: Use the Hotspot Navigator inside the GEE app to jump directly to 7 major Atacama dump sites.</span>
+            <span>HEAVILY FILTERED DETECTIONS (2017–2026) — STRICT FALSE-POSITIVE FILTERING MAY OMIT LIGHTER OR SMALLER PATCHES</span>
+          </div>
+        </div>
+
+        <!-- 02.B Emergent Sites -->
+        <div class="atacama-subblock" id="atacama-emergent">
+          <div class="atacama-subhead">
+            <div class="atacama-subhead-copy">
+              <span class="cp-card-tag mono">02.B // Local Corridor Evolution</span>
+              <h3>Emergent Sites</h3>
+              <p>
+                Beyond the largest legacy landfills, smaller and newly emerging dump corridors frequently appear along highway junctions and peri-urban desert tracks. Below are multi-year footprint evolutions for four emergent corridors pairing historical imagery with lower-threshold GEE probability overlays—plus downloadable Google Earth tours (<code>.kmz</code>, without overlays) so you can inspect the raw imagery directly.
+              </p>
+            </div>
+          </div>
+
+          <div class="emergent-grid">
+            <div class="video-frame-card">
+              <video controls controlsList="nodownload" oncontextmenu="return false;" muted loop playsinline preload="metadata">
+                <source src="assets/videos/Site7_Footprint_Changes.mp4" type="video/mp4" />
+                <source src="assets/videos/Site7_Footprint_Changes.wmv" type="video/x-ms-wmv" />
+              </video>
+              <div class="video-caption-bar mono">
+                <span>HIGHWAY 16 (2017–2026)</span>
+                <a href="assets/Highway_16_GE_tour.kmz" download>Google Earth Tour (.kmz) ↓</a>
+              </div>
+            </div>
+
+            <div class="video-frame-card">
+              <video controls controlsList="nodownload" oncontextmenu="return false;" muted loop playsinline preload="metadata">
+                <source src="assets/videos/Site8_Footprint_Changes.mp4" type="video/mp4" />
+                <source src="assets/videos/Site8_Footprint_Changes.wmv" type="video/x-ms-wmv" />
+              </video>
+              <div class="video-caption-bar mono">
+                <span>CAMINO CERRO TARAPACÁ (2021–2026)</span>
+                <a href="assets/Camino_Cerro_Tarapaca_GE_tour.kmz" download>Google Earth Tour (.kmz) ↓</a>
+              </div>
+            </div>
+
+            <div class="video-frame-card">
+              <video controls controlsList="nodownload" oncontextmenu="return false;" muted loop playsinline preload="metadata">
+                <source src="assets/videos/Site9_Footprint_Changes.mp4" type="video/mp4" />
+                <source src="assets/videos/Site9_Footprint_Changes.wmv" type="video/x-ms-wmv" />
+              </video>
+              <div class="video-caption-bar mono">
+                <span>IGLESIA LA LUZ DEL MUNDO (2022–2026)</span>
+                <a href="assets/Iglesia_La_Luz_del_Mundo_GE_tour.kmz" download>Google Earth Tour (.kmz) ↓</a>
+              </div>
+            </div>
+
+            <div class="video-frame-card">
+              <video controls controlsList="nodownload" oncontextmenu="return false;" muted loop playsinline preload="metadata">
+                <source src="assets/videos/Site10_Footprint_Changes.mp4" type="video/mp4" />
+                <source src="assets/videos/Site10_Footprint_Changes.wmv" type="video/x-ms-wmv" />
+              </video>
+              <div class="video-caption-bar mono">
+                <span>A-616 JUNCTION HIGHWAY 16 (2018–2026)</span>
+                <a href="assets/A_616_Juntion_Highway_16_GE_tour.kmz" download>Google Earth Tour (.kmz) ↓</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="tech-notes-block" id="technical-limits">
+            <div class="tech-notes-head">
+              <span class="cp-card-tag mono">TECHNICAL NOTES // READING THE 10M DETECTIONS</span>
+              <h3>Technical Limits</h3>
+              <p>
+                Why post-2022 signals look fainter, annual vs. short windows, stubborn look-alikes, and the 10-year archive fixes.
+              </p>
+            </div>
+
+            <div class="cp-future-list">
+              <div class="cp-future-item">
+                <h4 class="mono">01 // Cloud Compute &amp; Memory Bottlenecks</h4>
+                <p>
+                  Hitting Google Earth Engine's 100 MiB <code>reduceRegions</code> memory ceiling, running into Error Code 3 when exporting <code>PROBABILITY</code> mode classifiers (requiring a workaround using <code>REGRESSION</code> mode), and exhausting the noncommercial compute quota into "Restricted Mode" during a 22-hour batch export. Overcoming this required decoupling the unified pipeline into separate feature-engineering (Script A) and model-training (Script B) stages, alongside point-seeded sampling.
+                </p>
+              </div>
+
+              <div class="cp-future-item">
+                <h4 class="mono">02 // Historical Sensor Gaps &amp; Archive Discontinuities</h4>
+                <p>
+                  Managing uneven satellite coverage across a multi-year timeline. This showed up as missing Sentinel-1 radar passes (requiring the 15-day temporal buffer "SAR fix"), H1/H2 seasonal splits starving the <code>median()</code> reducer of clear imagery, and the artificial 2019 pixel explosion caused by the <code>TEMPORAL_CHANGE</code> feature colliding with the sparse pre-2019 Sentinel-2 Surface Reflectance archive.
+                </p>
+              </div>
+
+              <div class="cp-future-item">
+                <h4 class="mono">03 // Spectral &amp; Semantic Ambiguity (Hard Negatives)</h4>
+                <p>
+                  Separating textile waste from desert features that look nearly identical at 10m resolution—such as mineralized sand, stones, substations, cemeteries, and mining sites. Object-based clustering (SNIC) lacked the macro-scale semantic context to filter these false positives, and ground-level concealment (burying and burning piles from 2023 onward) pushes the physical limits of what optical and C-band radar sensors can see.
+                </p>
+              </div>
+
+              <div class="cp-future-item">
+                <h4 class="mono">04 // Preprocessing &amp; Masking Artifacts</h4>
+                <p>
+                  Introducing unintended spatial glitches through third-party landcover masks, most visibly the sharp horizontal MGRS tile boundary slicing through the 2020 hotspots. Relying on Dynamic World's <code>mode()</code> reducer caused classifications to flip abruptly between "Built Area" and "Bare Ground" across overlapping Sentinel-2 tiles, requiring a pivot to Google Open Buildings Temporal and manual exception polygons.
+                </p>
+              </div>
+
+              <div class="cp-future-item cp-future-item--full">
+                <h4 class="mono">05 // Translating Noisy Pixels into Regional Trends</h4>
+                <p>
+                  Bridging the gap between raw 10m probability rasters and trustworthy, scalable outputs. Because textile piles lack fixed identities and raw pixel counts are sensitive to peripheral noise, the workflow had to pivot from purely algorithmic classification to an "Honest Output" candidate-flagging model, moving regional shift analysis offline into post-hoc hexagonal grid zonal statistics in QGIS/Python.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="inline-cta-banner">
+          <div>
+            <span class="mono" style="font-size: 0.75rem; color: var(--accent-cta); text-transform: uppercase;">
+              Ground-Truth Crowdsource Initiative
+            </span>
+            <h3 style="font-size: 1.25rem; margin-top: 0.2rem;">
+              Have on-the-ground photos of a textile dump or burn site?
+            </h3>
+            <p style="color: var(--text-secondary); font-size: 0.92rem;">
+              Help calibrate our satellite detection models by dropping a pin and uploading a field photo.
+            </p>
+          </div>
+          <a class="btn-cta-large" href="report.html">
+            <span>📍 Share Field Photos</span>
+            <span class="mono">→</span>
+          </a>
+        </div>
+      </section>
+
+      <!-- SECTION 03: OPEN CHALLENGES -->
+      <section class="cp-section" id="section-challenges" style="border-bottom: none;">
+        <div class="cp-grid">
+          <aside class="cp-sidebar">
+            <span class="cp-section-num mono">03 / Open Challenges</span>
+            <h2 class="cp-section-title">What It Takes to Scale</h2>
+            <p class="cp-sidebar-note">
+              Scaling from regional Atacama baselines to continuous global synthetic waste monitoring.
+            </p>
+          </aside>
+
+          <div class="cp-content">
+            <p class="cp-lead">
+              Satellite detection is most powerful when paired with continuous temporal updates and verified ground observations. Key open challenges focus on reducing false-positive rates in complex peri-urban terrain and generalizing beyond hyper-arid deserts.
+            </p>
+
+            <div class="cp-future-list">
+              <div class="cp-future-item">
+                <h4 class="mono">01 // Breaking the Ground-Truth Bottleneck</h4>
+                <p>
+                  Because textile dumps are unmarked and constantly shifting, building verified training polygons required weeks of cross-referencing news reports, Street View, and high-resolution imagery—leaving the current model trained on a single year of heavily imbalanced classes. Crowdsourced, geotagged ground photos are the fastest path to building a multi-year, balanced training set.
+                </p>
+              </div>
+
+              <div class="cp-future-item">
+                <h4 class="mono">02 // Targeted Hard-Negative Sampling</h4>
+                <p>
+                  Adding more generic "sand" samples eventually confuses a Random Forest classifier. Expanding targeted hard-negative boxes inside the actual deployment zone (capturing substations, billboards, and mine edges) already lifted held-out 2024 F1 scores from 0.821 to 0.882—making domain-specific hard negatives the highest-leverage upgrade for V3.
+                </p>
+              </div>
+
+              <div class="cp-future-item">
+                <h4 class="mono">03 // Closing the 0.5 m → 10 m Resolution Gap</h4>
+                <p>
+                  Translating a YOLO detector trained on limited 50 cm commercial imagery down to 10 m Sentinel data worked as a secondary confirmation gate, but it is a brittle bridge. Emerging open-source Earth observation foundation models (such as Terra Horizon and next-generation geospatial vision models) offer a promising path to macro-scale semantic context without relying on expensive sub-meter imagery.
+                </p>
+              </div>
+
+              <div class="cp-future-item">
+                <h4 class="mono">04 // Unifying the Pipeline</h4>
+                <p>
+                  Right now, this workflow spans four separate environments—Google Earth Engine (decoupled into staged exports to stay under noncommercial compute and memory ceilings), CUDA PyTorch, QGIS, and Google Earth Pro. Consolidating these into a single, reproducible pipeline is the final step before extending monitoring to other arid dumping corridors.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- ========================================================================
+       SHARED FOOTER
+       ======================================================================== -->
+  <footer class="site-footer mono">
+    <div>WHEREONEARTH.FASHION // ATACAMA TEXTILE WASTE OBSERVATORY — YITING (KAY) CHEN</div>
+    <div>POWERED BY GOOGLE EARTH ENGINE &amp; KOBOTOOLBOX</div>
+  </footer>
+
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
