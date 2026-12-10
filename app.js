@@ -145,6 +145,60 @@ window.addEventListener('scroll', () => {
   stickyNav.classList.toggle('is-pinned', rect.top <= 1);
 });
 
+// 3b. About Section: Before/After Filtering 1:1 Comparison Slider
+(function initFilterCompareSlider() {
+  const slider = document.getElementById('filter-compare-slider');
+  if (!slider) return;
+
+  let currentPct = 50;
+  let dragging = false;
+
+  function setPct(pct) {
+    currentPct = Math.max(0, Math.min(100, pct));
+    slider.style.setProperty('--pos', `${currentPct.toFixed(2)}%`);
+    slider.setAttribute('aria-valuenow', String(Math.round(currentPct)));
+  }
+
+  function updateFromClientX(clientX) {
+    const rect = slider.getBoundingClientRect();
+    if (!rect.width) return;
+    setPct(((clientX - rect.left) / rect.width) * 100);
+  }
+
+  slider.addEventListener('pointerdown', (e) => {
+    dragging = true;
+    slider.setPointerCapture(e.pointerId);
+    updateFromClientX(e.clientX);
+  });
+
+  slider.addEventListener('pointermove', (e) => {
+    if (!dragging) return;
+    updateFromClientX(e.clientX);
+  });
+
+  slider.addEventListener('pointerup', (e) => {
+    dragging = false;
+    if (slider.hasPointerCapture(e.pointerId)) {
+      slider.releasePointerCapture(e.pointerId);
+    }
+  });
+
+  slider.addEventListener('pointercancel', () => {
+    dragging = false;
+  });
+
+  slider.addEventListener('keydown', (e) => {
+    const step = e.shiftKey ? 10 : 2;
+    if (e.key === 'ArrowLeft') {
+      e.preventDefault();
+      setPct(currentPct - step);
+    } else if (e.key === 'ArrowRight') {
+      e.preventDefault();
+      setPct(currentPct + step);
+    }
+  });
+})();
+
 // 4. Page 2: Report Mode Toggle (GEE App 2 vs. Direct KoboToolbox Form)
 function setReportMode(mode) {
   const isEs = document.documentElement.lang === 'es';
