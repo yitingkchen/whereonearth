@@ -296,8 +296,57 @@ function initLanguageSwitcher() {
   });
 }
 
+// 7. Lightweight Preview Passcode Gate (controlled via CFG.PREVIEW_PASSCODE)
+function initPreviewGate() {
+  const code = (CFG.PREVIEW_PASSCODE || '').trim();
+  if (!code) return;
+  try {
+    if (sessionStorage.getItem('woe_preview_unlocked') === '1') return;
+  } catch (_) {}
+
+  const isEs = document.documentElement.lang === 'es';
+  const overlay = document.createElement('div');
+  overlay.className = 'preview-gate-overlay';
+  overlay.innerHTML = `
+    <form class="preview-gate-card">
+      <span class="cp-card-tag mono">${isEs ? 'VISTA PREVIA PRIVADA' : 'PRIVATE PREVIEW'}</span>
+      <h2>whereonearth.fashion</h2>
+      <p>${isEs ? 'Ingresa el código de acceso para ver el sitio.' : 'Enter the preview passcode to view the site.'}</p>
+      <input type="password" inputmode="numeric" autocomplete="off" class="form-input" placeholder="${isEs ? 'Código' : 'Passcode'}" required />
+      <p class="preview-gate-error mono" style="display: none;">${isEs ? 'Código incorrecto.' : 'Incorrect passcode.'}</p>
+      <button type="submit" class="btn-cta-nav" style="width: 100%; justify-content: center; padding: 0.75rem 1rem;">
+        ${isEs ? 'Entrar →' : 'Enter →'}
+      </button>
+    </form>
+  `;
+
+  document.body.style.overflow = 'hidden';
+  document.body.appendChild(overlay);
+
+  const form = overlay.querySelector('form');
+  const input = overlay.querySelector('input');
+  const errEl = overlay.querySelector('.preview-gate-error');
+  input.focus();
+
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    if (input.value.trim() === code) {
+      try {
+        sessionStorage.setItem('woe_preview_unlocked', '1');
+      } catch (_) {}
+      overlay.remove();
+      document.body.style.overflow = '';
+    } else {
+      errEl.style.display = 'block';
+      input.value = '';
+      input.focus();
+    }
+  });
+}
+
 // Initialize on load
 document.addEventListener('DOMContentLoaded', () => {
+  initPreviewGate();
   initSiteWiring();
   initLanguageSwitcher();
   syncRouteFromHash();

@@ -22,5 +22,7 @@ window.SITE_CONFIG = {
   TURNSTILE_SITE_KEY: '0x4AAAAAAGps0I_-HQKPSX6P',
   // Optional Google Analytics 4 Measurement ID (e.g. 'G-XXXXXXXXXX')
   GA_MEASUREMENT_ID: 'G-NG5MCY7BRM',
+  // Optional lightweight preview passcode (set to '' to make site public)
+  PREVIEW_PASSCODE: '1234',
   LINKEDIN_URL: 'https://www.linkedin.com/in/kay-chen-921b99/',
 };

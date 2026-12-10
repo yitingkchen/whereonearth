@@ -1247,6 +1247,45 @@ a {
   pointer-events: none;
 }
 
+.preview-gate-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background: var(--bg-primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem;
+}
+
+.preview-gate-card {
+  width: 100%;
+  max-width: 360px;
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-strong);
+  border-top: 3px solid var(--accent-cta);
+  padding: 2rem 1.75rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+  box-shadow: var(--shadow-soft);
+}
+
+.preview-gate-card h2 {
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+
+.preview-gate-card p {
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+}
+
+.preview-gate-error {
+  font-size: 0.78rem;
+  color: #f87171 !important;
+}
+
 /* ==========================================================================
    PAGE 2: CROWDSOURCE DUMP SITE REPORT (App 2 + KoboToolbox Enketo)
    ========================================================================== */
