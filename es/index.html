@@ -1,0 +1,594 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="earth-genome">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Where On Earth — Observatorio de Residuos Textiles de Moda Rápida</title>
+  <meta name="description" content="Monitoreo satelital de residuos textiles de moda rápida a escala global, comenzando en el desierto de Atacama, mediante desmezcla espectral de Sentinel-2, radar Sentinel-1 SAR, Google Earth Engine y verificación comunitaria en terreno." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../styles.css" />
+</head>
+<body>
+
+  <!-- ========================================================================
+       PÁGINA 1: PORTADA > ACERCA DE > EL ATACAMA > DESAFÍOS ABIERTOS
+       ======================================================================== -->
+  <div id="page-home" class="page-view active">
+
+    <!-- 1A. PORTADA -->
+    <header class="hero" id="hero-banner">
+      <div class="hero-center">
+        <h1>¿A dónde va a parar la ropa desechada en el planeta?</h1>
+        <p class="hero-subtitle">
+          Mapeamos a escala dónde se acumula la ropa descartada usando imágenes satelitales. Comenzando con una línea base de 10 años en el desierto de Atacama, Chile.
+        </p>
+
+        <div class="hero-actions">
+          <a class="btn-cta-large" href="report.html">
+            <span>📍 Compartir Fotos de Terreno</span>
+            <span class="mono">→</span>
+          </a>
+          <a href="#section-atacama" class="btn-secondary-hero" onclick="navigateToSection('section-atacama'); return false;">
+            Explorar el Atacama ↓
+          </a>
+        </div>
+      </div>
+
+      <div class="hero-thumbs-grid">
+        <figure class="hero-thumb-card" oncontextmenu="return false;" draggable="false">
+          <div class="hero-thumb-bg" role="img" aria-label="Captura satelital de alta resolución de corredor de vertederos textiles en Atacama, junio de 2019" style="background-image: url('../assets/SkyFi_264sVJHD-1_2019-06-21.webp');"></div>
+          <figcaption class="hero-thumb-credit mono">Imagery © 2019 Vantor / SkyFi</figcaption>
+        </figure>
+        <figure class="hero-thumb-card" oncontextmenu="return false;" draggable="false">
+          <div class="hero-thumb-bg" role="img" aria-label="Captura satelital de alta resolución de corredor de vertederos textiles en Atacama, julio de 2019" style="background-image: url('../assets/SkyFi_2619TAW5-1_2019-07-21.webp');"></div>
+          <figcaption class="hero-thumb-credit mono">Imagery © 2019 Vantor / SkyFi</figcaption>
+        </figure>
+        <figure class="hero-thumb-card" oncontextmenu="return false;" draggable="false">
+          <div class="hero-thumb-bg" role="img" aria-label="Captura satelital de alta resolución de corredor de vertederos textiles en Atacama, mayo de 2021" style="background-image: url('../assets/SkyFi_26wHCqMG-1_2021-05-28.webp');"></div>
+          <figcaption class="hero-thumb-credit mono">Imagery © 2021 Vantor / SkyFi</figcaption>
+        </figure>
+        <figure class="hero-thumb-card" oncontextmenu="return false;" draggable="false">
+          <div class="hero-thumb-bg" role="img" aria-label="Captura satelital de alta resolución de corredor de vertederos textiles en Atacama, julio de 2023" style="background-image: url('../assets/SkyFi_2619NQT7-3_2023-07-02.webp');"></div>
+          <figcaption class="hero-thumb-credit mono">Imagery © 2023 Vantor / SkyFi</figcaption>
+        </figure>
+      </div>
+    </header>
+
+    <!-- 1B. BARRA DE NAVEGACIÓN -->
+    <nav class="sticky-nav" id="main-sticky-nav">
+      <a class="nav-brand" href="#hero-banner" onclick="switchPage('home'); return false;">
+        <span class="nav-brand-dot"></span>
+        <span>whereonearth.fashion</span>
+      </a>
+
+      <div class="nav-mobile-actions">
+        <a class="btn-cta-nav" href="report.html">📍 Compartir Fotos</a>
+        <span class="lang-switch mono"><a href="../index.html" hreflang="en">EN</a><span>/</span><span class="lang-active">ES</span></span>
+        <button class="nav-toggle" type="button" aria-label="Abrir menú de navegación" onclick="toggleMobileNav(this)">☰</button>
+      </div>
+
+      <div class="nav-links">
+        <a class="nav-link" href="#section-about" onclick="navigateToSection('section-about'); return false;">Acerca de</a>
+        <a class="nav-link" href="#section-atacama" onclick="navigateToSection('section-atacama'); return false;">El Atacama</a>
+        <a class="nav-link" href="#section-challenges" onclick="navigateToSection('section-challenges'); return false;">Desafíos Abiertos</a>
+        <a class="nav-link" href="contact.html">Contacto</a>
+        <span class="lang-switch mono"><a href="../index.html" hreflang="en">EN</a><span>/</span><span class="lang-active">ES</span></span>
+        <a class="btn-cta-nav" href="report.html">
+          <span>📍 Compartir Fotos de Terreno</span>
+        </a>
+      </div>
+    </nav>
+
+    <!-- 1C. CONTENIDO PRINCIPAL -->
+    <main class="cp-container">
+
+      <!-- SECCIÓN 01: ACERCA DE -->
+      <section class="cp-section" id="section-about">
+        <div class="cp-grid">
+          <aside class="cp-sidebar">
+            <span class="cp-section-num mono">01 / Acerca de</span>
+            <h2 class="cp-section-title">¿Por Qué Rastrear Residuos Textiles Desde el Espacio?</h2>
+            <p class="cp-sidebar-note">
+              Observar desde el espacio es más eficiente que buscar en terreno, genera un registro medible del problema y permite escalar para detectar nuevos vertederos a medida que surgen.
+            </p>
+          </aside>
+
+          <div class="cp-content">
+            <p class="cp-lead">
+              La globalización abarató la ropa y el comercio electrónico facilitó su compra, dejándonos con muchas más prendas de las que necesitamos. Sin embargo, prácticamente no existe recolección municipal organizada para el reciclaje textil, y las devoluciones gratuitas generan enormes volúmenes de ropa sin usar que circulan por mercados secundarios y terminan igualmente desechadas, legal o ilegalmente.
+            </p>
+
+            <div class="cp-one-col">
+              <p>
+                Incluso en sistemas de recolección bien organizados, las organizaciones benéficas solo logran absorber una fracción mínima a nivel local: cifras de 2024–2025 de la Cruz Roja en una gran ciudad alemana mostraron que cerca del 88% de las 2.550 toneladas recolectadas al año se vendía a clasificadores comerciales para financiar sus operaciones, mientras solo un pequeño porcentaje permanecía en tiendas locales y programas de ayuda. Al mismo tiempo, como documentó <a href="https://www.nytimes.com/wirecutter/reviews/mystery-amazon-pallet-unboxing/" target="_blank" rel="noopener noreferrer">The New York Times Wirecutter</a> tras comprar un palé de liquidación de 450 libras, grandes volúmenes de devoluciones y artículos sin uso van directo a bodegas de liquidación y mercados secundarios.
+              </p>
+              <p>
+                Iniciativas de la UE como <a href="https://environment.ec.europa.eu/topics/forests/eu-deforestation-regulation-eudr_en" target="_blank" rel="noopener noreferrer">EUDR</a>, <a href="https://environment.ec.europa.eu/news/advancing-sustainability-through-espr-2025-02-19_en" target="_blank" rel="noopener noreferrer">ESPR</a>, los <a href="https://single-market-economy.ec.europa.eu/single-market/digital-product-passport_en#what-is-a-digital-product-passport-dpp" target="_blank" rel="noopener noreferrer">Pasaportes Digitales de Producto</a> y el reciclaje textil apuntan en la dirección correcta, pero ninguna enfrenta la sobreproducción extrema. Seguimos sin contar con un registro fiable de cuánta ropa no vendida, devuelta o clasificada comercialmente termina vertida o quemada en silencio. Solo en el desierto de Atacama, <a href="https://www.circle-economy.com/knowledge-hub/article/18491" target="_blank" rel="noopener noreferrer">Circle Economy</a> estima que cerca de 40.000 de las 59.000 toneladas de ropa usada importadas cada año son descartadas, y los archivos satelitales muestran restos textiles allí desde principios de la década de 2000.
+              </p>
+              <p>
+                El monitoreo desde el espacio resuelve tres problemas prácticos que el reporte en terreno no puede cubrir:
+              </p>
+              <ul class="cp-bullet-list">
+                <li><strong>Eficiencia en territorios remotos:</strong> Recorrer en vehículo cientos de kilómetros cuadrados de desierto y huellas sin pavimentar para ubicar vertidos ilegales es lento y costoso. La imagen satelital inspecciona toda la región en una sola pasada.</li>
+                <li><strong>Un punto de partida para cuantificar el problema:</strong> Las fotos periodísticas registran una pila en un solo día. Los datos orbitales multianuales construyen una línea base medible, convirtiendo capturas aisladas en estimaciones de superficie que muestran cuánto terreno cubren, dónde persisten y qué tan rápido se desplazan.</li>
+                <li><strong>Detección temprana escalable:</strong> Una vez entrenado y validado el modelo, el mismo flujo de trabajo puede adaptarse a otras regiones para alertar sobre sitios emergentes antes de que se consoliden como vertederos permanentes.</li>
+              </ul>
+            </div>
+
+            <div class="cp-pipeline-lead">
+              <span class="cp-card-tag mono">PIPELINE EN DOS ETAPAS</span>
+              <p>
+                El flujo funciona en dos etapas. Primero, un modelo automatizado en Google Earth Engine combina datos satelitales multimodales con un enmascaramiento amplio a escala regional para señalar píxeles candidatos a vertederos textiles en toda el área de estudio. Segundo, esas detecciones preliminares pasan por una etapa asistida por scripts que aplica máscaras específicas, filtros de ruido y una compuerta de visión por computadora (YOLO) para eliminar los falsos positivos restantes antes de generar las huellas anuales definitivas.
+              </p>
+            </div>
+
+            <div class="cp-cards-grid">
+              <div class="cp-card">
+                <div>
+                  <span class="cp-card-tag mono">MULTIMODAL // SENTINEL-1, SENTINEL-2 Y DEM</span>
+                  <h3>Color, Textura y Relieve</h3>
+                </div>
+                <p>
+                  Combina bandas ópticas de Sentinel-2 (incluido el infrarrojo de onda corta/SWIR), retrodispersión de radar Sentinel-1 y datos de relieve Copernicus DEM para distinguir colores sintéticos y montones rugosos de la arena plana y las laderas del desierto.
+                </p>
+              </div>
+
+              <div class="cp-card">
+                <div>
+                  <span class="cp-card-tag mono">MÁSCARAS DE EXCLUSIÓN // EDIFICIOS, CAMINOS Y MINAS</span>
+                  <h3>Enmascaramiento Anual Urbano y de Terreno</h3>
+                </div>
+                <p>
+                  Excluye pendientes pronunciadas, cuerpos de agua, zonas mineras y el crecimiento urbano año a año mediante Google Open Buildings, rutas históricas de OpenStreetMap y mapas mineros globales para evitar confundir barrios en expansión o relaves con residuos.
+                </p>
+              </div>
+
+              <div class="cp-card">
+                <div>
+                  <span class="cp-card-tag mono">FILTRO TEMPORAL // COMPUESTOS MEDIANOS DE 8 MESES</span>
+                  <h3>Promediado Multi-Mes</h3>
+                </div>
+                <p>
+                  Construye cada mapa anual a partir de ocho meses (mayo–diciembre) de pasadas ópticas sin nubes y órbitas de radar ascendentes y descendentes combinadas, suavizando el efecto del clima, camiones en tránsito y uniones de sensores.
+                </p>
+              </div>
+            </div>
+
+            <div class="cp-figure-row">
+              <div class="cp-figure-caption">
+                <div>
+                  <span class="cp-card-tag mono">POSPROCESAMIENTO // REDUCCIÓN DE FALSOS POSITIVOS</span>
+                  <h3 style="margin: 0.4rem 0 0.6rem; font-size: 1.15rem;">Persistencia en Malla Hexagonal y Compuerta Secundaria YOLO</h3>
+                  <p style="font-size: 0.9rem; color: var(--text-secondary);">
+                    Para filtrar anomalías satelitales pasajeras y píxeles aislados, las detecciones brutas se evalúan sobre una vecindad hexagonal en lugar de recortarse píxel por píxel. Las zonas candidatas deben persistir entre años consecutivos y ser confirmadas de forma independiente por una red neuronal convolucional secundaria (YOLO)—entrenada para reconocer el patrón visual aéreo de las pilas de ropa—junto con máscaras históricas de caminos y minería antes de suavizarse en polígonos finales.
+                  </p>
+                </div>
+              </div>
+              <div
+                class="filter-compare"
+                id="filter-compare-slider"
+                style="--pos: 50%;"
+                role="slider"
+                tabindex="0"
+                aria-label="Comparación antes y después del posprocesamiento"
+                aria-valuemin="0"
+                aria-valuemax="100"
+                aria-valuenow="50"
+              >
+                <img
+                  class="filter-compare-img"
+                  src="../assets/after-filtering.webp"
+                  alt="Polígonos finales de residuos textiles tras persistencia hexagonal y compuerta YOLO"
+                  draggable="false"
+                />
+                <img
+                  class="filter-compare-img filter-compare-before"
+                  src="../assets/before-filtering.webp"
+                  alt="Detecciones brutas de GEE antes del filtrado hexagonal y YOLO"
+                  draggable="false"
+                />
+
+                <span class="filter-compare-badge filter-badge-left mono">ANTES DEL FILTRADO</span>
+                <span class="filter-compare-badge filter-badge-right mono">DESPUÉS DEL FILTRADO</span>
+
+                <div class="filter-compare-divider" aria-hidden="true">
+                  <div class="filter-compare-handle">‹ ›</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="about-credits mono">
+              <div class="about-credits-label">CRÉDITOS DE DATOS Y ATRIBUCIONES</div>
+              <p>
+                <strong>Datos Base y Máscaras:</strong> Copernicus Sentinel-1 y Sentinel-2 (ESA); Copernicus DEM GLO-30; EC JRC / Google Global Surface Water v1.4; Google Open Buildings Temporal v1 (CC BY 4.0); Red vial histórica © Colaboradores de OpenStreetMap (ODbL); Global Mining Polygons v2, Maus et al. (CC BY 4.0).
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECCIÓN 02: EL ATACAMA -->
+      <section class="cp-section" id="section-atacama">
+        <div style="margin-bottom: 1.75rem;">
+          <span class="cp-section-num mono">02 / El Atacama (2017–2026)</span>
+          <h2 class="cp-section-title" style="font-size: clamp(1.75rem, 3vw, 2.3rem);">Diez Años de Expansión y Fragmentación de Residuos Textiles</h2>
+          <div class="atacama-intro-grid">
+            <div class="atacama-intro-copy">
+              <p>
+                El desierto de Atacama, en el norte de Chile, se extiende directamente detrás de la ciudad portuaria de Iquique, sede de una de las mayores zonas francas de Sudamérica (ZOFRI). <a href="https://www.bbc.com/news/articles/c62kg63k8v6o" target="_blank" rel="noopener noreferrer">Decenas de miles de toneladas</a> de ropa usada llegan al puerto cada año; lo que no logra revenderse es trasladado cuesta arriba más allá de la vecina comuna de Alto Hospicio y arrojado al desierto.
+              </p>
+              <p>
+                Atacama es el punto de partida lógico por dos razones. Primero, es considerado uno de los mayores vertederos textiles a cielo abierto del mundo, aunque aún no exista un conteo global definitivo para clasificar sitios. Segundo, es el entorno más práctico para probar si un sistema de detección satelital funciona: a diferencia de zonas húmedas como las lagunas costeras y humedales de Ghana—donde la nubosidad es frecuente y la tela se degrada o se mezcla con la vegetación—el desierto árido deja los textiles expuestos y mucho más fáciles de aislar desde órbita.
+              </p>
+            </div>
+
+            <div class="atacama-locator-card">
+              <iframe
+                src="https://maps.google.com/maps?q=Iquique,+Tarapaca,+Chile&z=5&hl=es&output=embed"
+                title="Mapa de ubicación del Puerto de Iquique, Norte de Chile"
+                loading="lazy"
+                referrerpolicy="no-referrer-when-downgrade"
+                allowfullscreen
+              ></iframe>
+              <div class="atacama-locator-bar mono">
+                <span>IQUIQUE // NORTE DE CHILE</span>
+                <a href="https://maps.google.com/?q=-20.23,-70.14" target="_blank" rel="noopener noreferrer">Ver en Google Maps ↗</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="atacama-full-lead">
+            <p>
+              Al agregar diez años de detecciones anuales en una malla hexagonal de 300 metros, se observa que el vertido a cielo abierto en torno a Iquique y Alto Hospicio no solo crece, sino que migra tierra adentro y se fragmenta en parches más pequeños.
+            </p>
+            <ul class="cp-bullet-list">
+              <li><strong>La superficie total casi se duplicó, descendió tras el incendio de 2022 y volvió a repuntar:</strong> El área superficial detectada subió de 271.000 m² en 2017 a un máximo de 548.000 m² en 2022. Tras el gran incendio de 2022, cayó a 468.000 m² en 2023 (con 16 hexágonos despejados, el mayor descenso interanual del registro), antes de repuntar a 519.000–528.000 m² en 2024–2025 (y 514.000 m² ya registrados en los datos parciales de 2026).</li>
+              <li><strong>Migración hacia afuera del borde urbano:</strong> Mientras los residuos detectados cerca del puerto (franja de 5–10 km) se redujeron de 45.900 m² en 2017 a 12.900 m² hacia 2025–2026, el vertido tierra adentro (15–20 km) se disparó de 370 m² a 64.900 m² en el mismo período. A lo largo de la década, la distancia media ponderada desde el puerto avanzó de 10,8 km a 12,0 km, y la dispersión espacial más que se duplicó de 1,37 km a 3,01 km.</li>
+              <li><strong>Consolidación en los núcleos históricos y fragmentación en la periferia:</strong> Los parches independientes casi se triplicaron, pasando de 79 en 2017 a 217 en 2025, mientras la mediana de residuos por hexágono activo bajó de unos 6.160 m² a 3.440 m². Al mismo tiempo, el 10% más denso de hexágonos activos se compactó aún más (subiendo de 53% en 2017 a más del 71% de cobertura hacia 2026), mostrando que los grandes vertederos persisten mientras los nuevos depósitos se dispersan en focos por caminos periféricos.</li>
+            </ul>
+          </div>
+
+          <div class="atacama-stats-grid">
+            <div class="stat-item">
+              <div class="stat-value mono">51,4 ha</div>
+              <div class="stat-label">Huella activa en 2026 (+90% desde 2017)</div>
+            </div>
+            <div class="stat-item">
+              <div class="stat-value mono">79 → 217</div>
+              <div class="stat-label">Parches distintos (2017–2025, +175% de fragmentación)</div>
+            </div>
+            <div class="stat-item">
+              <div class="stat-value mono">0,04 → 6,49 ha</div>
+              <div class="stat-label">Crecimiento desierto adentro (15–20 km)</div>
+            </div>
+            <div class="stat-item">
+              <div class="stat-value mono">92%</div>
+              <div class="stat-label">Zonas 2026 persistentes de años previos</div>
+            </div>
+          </div>
+
+          <div class="mobile-atacama-thumbs">
+            <figure class="hero-thumb-card" oncontextmenu="return false;" draggable="false">
+              <div class="hero-thumb-bg" role="img" aria-label="Captura satelital de alta resolución de corredor de vertederos textiles en Atacama, junio de 2019" style="background-image: url('../assets/SkyFi_264sVJHD-1_2019-06-21.webp');"></div>
+              <figcaption class="hero-thumb-credit mono">Imagery © 2019 Vantor / SkyFi</figcaption>
+            </figure>
+            <figure class="hero-thumb-card" oncontextmenu="return false;" draggable="false">
+              <div class="hero-thumb-bg" role="img" aria-label="Captura satelital de alta resolución de corredor de vertederos textiles en Atacama, julio de 2019" style="background-image: url('../assets/SkyFi_2619TAW5-1_2019-07-21.webp');"></div>
+              <figcaption class="hero-thumb-credit mono">Imagery © 2019 Vantor / SkyFi</figcaption>
+            </figure>
+            <figure class="hero-thumb-card" oncontextmenu="return false;" draggable="false">
+              <div class="hero-thumb-bg" role="img" aria-label="Captura satelital de alta resolución de corredor de vertederos textiles en Atacama, mayo de 2021" style="background-image: url('../assets/SkyFi_26wHCqMG-1_2021-05-28.webp');"></div>
+              <figcaption class="hero-thumb-credit mono">Imagery © 2021 Vantor / SkyFi</figcaption>
+            </figure>
+            <figure class="hero-thumb-card" oncontextmenu="return false;" draggable="false">
+              <div class="hero-thumb-bg" role="img" aria-label="Captura satelital de alta resolución de corredor de vertederos textiles en Atacama, julio de 2023" style="background-image: url('../assets/SkyFi_2619NQT7-3_2023-07-02.webp');"></div>
+              <figcaption class="hero-thumb-credit mono">Imagery © 2023 Vantor / SkyFi</figcaption>
+            </figure>
+          </div>
+        </div>
+
+        <!-- Animación Hexagonal + Tabla 10 Años -->
+        <div class="atacama-subblock no-divider" id="atacama-trend">
+          <div class="trend-layout">
+            <div class="video-frame-card">
+              <video controls controlsList="nodownload" oncontextmenu="return false;" muted loop playsinline preload="metadata">
+                <source src="../assets/videos/Atacama_Hex_Cell_Move_2017to2026.mp4" type="video/mp4" />
+              </video>
+              <div class="video-caption-bar mono">
+                <span>MIGRACIÓN EN MALLA HEXAGONAL // 2017–2026</span>
+              </div>
+            </div>
+
+            <div class="trend-read-card">
+              <div class="trend-read-meta">
+                <span class="cp-card-tag mono">Cómo Leer Esta Animación</span>
+                <h3>Persistencia y Desplazamiento Hexagonal</h3>
+                <div class="mono" style="font-size: 0.74rem; color: var(--text-muted); margin-top: 0.35rem;">
+                  RESOLUCIÓN: DETECCIONES GEE 10M // MALLA HEXAGONAL
+                </div>
+              </div>
+              <div class="trend-read-body">
+                <p>
+                  Cada celda hexagonal de 300 metros muestra la proporción de terreno cubierta por residuos textiles detectados en un año determinado entre 2017 y 2026, coloreada desde durazno claro (&lt;5% de cobertura) hasta carmesí intenso (80%+). El contador en la esquina superior derecha registra las celdas activas y la huella total detectada en kilómetros cuadrados (por ejemplo, 0,271 km² equivale a 271.000 m²).
+                </p>
+                <p>
+                  A lo largo de la década, el vertedero principal al norte de Alto Hospicio se consolida como un núcleo carmesí denso, mientras los nuevos vertidos se expanden en focos dispersos más al este por el corredor vial interior y hacia el sur rumbo a Mollecita.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="trend-table-wrap">
+            <table class="trend-table">
+              <thead>
+                <tr class="mono">
+                  <th>AÑO</th>
+                  <th>ÁREA TOTAL (HA)</th>
+                  <th>HEXÁGONOS ACTIVOS</th>
+                  <th>ÁREA MEDIANA HEX (M²)</th>
+                  <th>DIST. MEDIA AL PUERTO (KM)</th>
+                  <th>DISPERSIÓN ESPACIAL (KM)</th>
+                </tr>
+              </thead>
+              <tbody class="mono">
+                <tr><td>2017</td><td>27,1</td><td>25</td><td>6.160</td><td>10,78</td><td>1,37</td></tr>
+                <tr><td>2018</td><td>34,9</td><td>28</td><td>7.790</td><td>10,97</td><td>1,05</td></tr>
+                <tr><td>2019</td><td>46,8</td><td>41</td><td>5.584</td><td>10,98</td><td>1,47</td></tr>
+                <tr><td>2020</td><td>41,4</td><td>46</td><td>2.978</td><td>11,25</td><td>1,69</td></tr>
+                <tr><td>2021</td><td>47,9</td><td>53</td><td>2.398</td><td>11,33</td><td>1,88</td></tr>
+                <tr><td>2022</td><td>54,8</td><td>56</td><td>2.767</td><td>11,57</td><td>2,42</td></tr>
+                <tr><td>2023</td><td>46,8</td><td>44</td><td>3.941</td><td>11,72</td><td>2,04</td></tr>
+                <tr><td>2024</td><td>51,9</td><td>47</td><td>2.749</td><td>11,93</td><td>2,47</td></tr>
+                <tr><td>2025</td><td>52,8</td><td>54</td><td>3.436</td><td>12,01</td><td>2,77</td></tr>
+                <tr><td>2026</td><td>51,4</td><td>48</td><td>3.537</td><td>12,02</td><td>3,01</td></tr>
+              </tbody>
+            </table>
+            <p class="trend-table-note mono">
+              <strong>Hexágonos Activos:</strong> Número de celdas hexagonales de 300 m (~5,85 ha cada una) con al menos una detección textil confirmada ese año. &nbsp;|&nbsp;
+              <strong>Área Mediana Hex (m²):</strong> Mediana del área de residuos detectada dentro de cada celda ocupada, reflejando la concentración local. &nbsp;|&nbsp;
+              <strong>Dist. Media al Puerto (km):</strong> Distancia media ponderada por área desde el Puerto de Iquique. &nbsp;|&nbsp;
+              <strong>Dispersión Espacial (km):</strong> Dispersión espacial de las celdas activas respecto al centro de la huella anual.
+            </p>
+          </div>
+        </div>
+
+        <!-- 02.A Comparación Año a Año (GEE App 1) -->
+        <div class="atacama-subblock no-divider" id="atacama-compare">
+          <div class="atacama-subhead">
+            <div class="atacama-subhead-copy">
+              <span class="cp-card-tag mono">02.A // Explorador Bitemporal Interactivo</span>
+              <h3>Comparación Año a Año</h3>
+              <p>
+                Selecciona cualquier par de años entre 2017 y 2026 en la aplicación Split-View de Google Earth Engine, arrastra el divisor central o usa el Hotspot Navigator para ir directamente a 7 grandes vertederos de Atacama.
+              </p>
+            </div>
+          </div>
+
+          <div class="gee-iframe-container" id="split-map-iframe">
+            <div class="gee-click-gate gee-click-gate--app1" id="app1-click-gate">
+              <span class="cp-card-tag mono">APLICACIÓN INTERACTIVA DE GOOGLE EARTH ENGINE</span>
+              <h3>Explorador Comparativo 2017–2026</h3>
+              <p>
+                Compara lado a lado dos años de imágenes Sentinel-2 y detecciones filtradas de residuos textiles, o salta a 7 puntos críticos de Atacama.
+              </p>
+              <button type="button" class="btn-cta-large" onclick="loadGeeApp('app1')">
+                <span>Cargar Mapa Interactivo</span>
+                <span class="mono">→</span>
+              </button>
+            </div>
+            <iframe
+              id="gee-app-iframe"
+              src="about:blank"
+              title="Aplicación Split-View de Residuos Textiles en Atacama (2017–2026)"
+              style="display: none;"
+              allowfullscreen
+            ></iframe>
+          </div>
+
+          <div class="map-footnote mono">
+            <span>CONSEJO: Usa el Hotspot Navigator dentro de la app GEE para saltar a 7 grandes sitios de vertido en Atacama.</span>
+            <span>DETECCIONES CON FILTRADO ESTRICTO (2017–2026) — PARA EVITAR FALSOS POSITIVOS SE OMITEN PARCHES MENORES O TENUES</span>
+          </div>
+        </div>
+
+        <!-- 02.B Sitios Emergentes -->
+        <div class="atacama-subblock" id="atacama-emergent">
+          <div class="atacama-subhead">
+            <div class="atacama-subhead-copy">
+              <span class="cp-card-tag mono">02.B // Evolución de Corredores Locales</span>
+              <h3>Sitios Emergentes</h3>
+              <p>
+                Más allá de los grandes vertederos históricos y los depósitos menores en sus bordes, han surgido nuevos focos cerca de cruces de carreteras y en los límites del área urbana. Como suelen ser acumulaciones más angostas o delgadas, generan señales más débiles en el modelo principal. A continuación se muestra la evolución multianual de cuatro focos emergentes combinando imágenes históricas con capas de probabilidad de umbral más bajo en GEE, junto con recorridos descargables para Google Earth (<code>.kmz</code>, sin capas superpuestas) para inspeccionar las imágenes originales directamente.
+              </p>
+            </div>
+          </div>
+
+          <div class="emergent-grid">
+            <div class="video-frame-card">
+              <video controls controlsList="nodownload" oncontextmenu="return false;" muted loop playsinline preload="metadata">
+                <source src="../assets/videos/Site7_Footprint_Changes.mp4" type="video/mp4" />
+              </video>
+              <div class="video-caption-bar mono">
+                <span>RUTA 16 / HIGHWAY 16 (2017–2026)</span>
+                <a href="../assets/Highway_16_GE_tour.kmz" download>Recorrido Google Earth (.kmz) ↓</a>
+              </div>
+            </div>
+
+            <div class="video-frame-card">
+              <video controls controlsList="nodownload" oncontextmenu="return false;" muted loop playsinline preload="metadata">
+                <source src="../assets/videos/Site8_Footprint_Changes.mp4" type="video/mp4" />
+              </video>
+              <div class="video-caption-bar mono">
+                <span>CAMINO CERRO TARAPACÁ (2021–2026)</span>
+                <a href="../assets/Camino_Cerro_Tarapaca_GE_tour.kmz" download>Recorrido Google Earth (.kmz) ↓</a>
+              </div>
+            </div>
+
+            <div class="video-frame-card">
+              <video controls controlsList="nodownload" oncontextmenu="return false;" muted loop playsinline preload="metadata">
+                <source src="../assets/videos/Site9_Footprint_Changes.mp4" type="video/mp4" />
+              </video>
+              <div class="video-caption-bar mono">
+                <span>IGLESIA LA LUZ DEL MUNDO (2022–2026)</span>
+                <a href="../assets/Iglesia_La_Luz_del_Mundo_GE_tour.kmz" download>Recorrido Google Earth (.kmz) ↓</a>
+              </div>
+            </div>
+
+            <div class="video-frame-card">
+              <video controls controlsList="nodownload" oncontextmenu="return false;" muted loop playsinline preload="metadata">
+                <source src="../assets/videos/Site10_Footprint_Changes.mp4" type="video/mp4" />
+              </video>
+              <div class="video-caption-bar mono">
+                <span>CRUCE A-616 Y RUTA 16 (2018–2026)</span>
+                <a href="../assets/A_616_Junction_Highway_16_GE_tour.kmz" download>Recorrido Google Earth (.kmz) ↓</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="tech-notes-block" id="technical-limits">
+            <div class="tech-notes-head">
+              <span class="cp-card-tag mono">NOTAS TÉCNICAS // LECTURA DE DETECCIONES A 10M</span>
+              <h3>Límites Técnicos</h3>
+              <p>
+                Mapear residuos textiles a cielo abierto desde el espacio cuenta con muy pocos estudios previos o conjuntos de referencia. Construir el flujo desde cero implicó enfrentar límites persistentes en verdad terreno, física de sensores y coberturas similares del desierto.
+              </p>
+            </div>
+
+            <div class="cp-future-list">
+              <div class="cp-future-item">
+                <h4 class="mono">01 // Escasez de Verdad Terreno y Desbalance de Clases</h4>
+                <p>
+                  Lidiar con escasa verificación en terreno y un desbalance extremo de clases en el área de estudio. A diferencia de edificios o cultivos, los vertederos textiles no tienen registros públicos, obligando a validar etiquetas manualmente mientras el residuo ocupa apenas una fracción mínima del desierto. Como los casos positivos son tan escasos frente al terreno mineral, suprimir falsos positivos exige enmascaramiento secundario y una compuerta YOLO.
+                </p>
+              </div>
+
+              <div class="cp-future-item">
+                <h4 class="mono">02 // Cuellos de Botella de Cómputo y Memoria en la Nube</h4>
+                <p>
+                  Alcanzar el límite de memoria de 100 MiB de <code>reduceRegions</code> en Google Earth Engine, enfrentar errores Code 3 al exportar clasificadores en modo <code>PROBABILITY</code> (resolviéndolo mediante modo <code>REGRESSION</code>) y agotar la cuota no comercial entrando en "Modo Restringido" durante una exportación por lotes de 22 horas. Superarlo exigió separar la ingeniería de atributos (Script A) del entrenamiento (Script B), junto con muestreo por puntos.
+                </p>
+              </div>
+
+              <div class="cp-future-item">
+                <h4 class="mono">03 // Vacíos Históricos y Discontinuidades del Archivo</h4>
+                <p>
+                  Gestionar cobertura satelital desigual a lo largo de la década: pasadas faltantes de Sentinel-1 (corregidas con un búfer temporal de 15 días), divisiones semestrales H1/H2 que dejaban sin imágenes limpias al reductor <code>median()</code> y la explosión artificial de píxeles de 2019 al cruzar la variable <code>TEMPORAL_CHANGE</code> con el archivo previo de Sentinel-2.
+                </p>
+              </div>
+
+              <div class="cp-future-item">
+                <h4 class="mono">04 // Ambigüedad Espectral y Semántica (Negativos Difíciles)</h4>
+                <p>
+                  Separar residuos textiles de rasgos del desierto casi idénticos a 10 m de resolución, como arenas mineralizadas, rocas, subestaciones, cementerios y faenas mineras. El agrupamiento por objetos (SNIC) carecía de contexto semántico macro para filtrarlos, y el ocultamiento en terreno (entierro y quema de pilas desde 2023) lleva al límite físico lo que pueden ver los sensores ópticos y de radar banda C.
+                </p>
+              </div>
+
+              <div class="cp-future-item">
+                <h4 class="mono">05 // Artefactos de Preprocesamiento y Máscaras</h4>
+                <p>
+                  Introducción de artefactos espaciales mediante máscaras externas, incluida una línea horizontal de borde de tesela MGRS cortando los focos de 2020. En el vertedero principal, los textiles acumulados crecieron tanto en años pico que Dynamic World clasificó parte del residuo como "Área Construida"—borrando parte del núcleo del vertedero y obligando a migrar a Google Open Buildings Temporal y polígonos de excepción manuales.
+                </p>
+              </div>
+
+              <div class="cp-future-item">
+                <h4 class="mono">06 // Traducir Píxeles Ruidosos en Tendencias Regionales</h4>
+                <p>
+                  Cerrar la brecha entre rásteres brutos de probabilidad a 10 m y métricas regionales confiables. Como las pilas textiles no tienen límites fijos y los conteos brutos de píxeles son sensibles al ruido periférico, el flujo pasó a un modelo honesto de detección de zonas candidatas, trasladando el análisis de desplazamiento regional a estadísticas zonales sobre malla hexagonal en QGIS y Python.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="inline-cta-banner">
+          <div>
+            <span class="mono" style="font-size: 0.75rem; color: var(--accent-cta); text-transform: uppercase;">
+              Iniciativa de Ciencia Ciudadana
+            </span>
+            <h3 style="font-size: 1.25rem; margin-top: 0.2rem;">
+              ¿Tienes fotos en terreno de un vertedero textil o zona de quema?
+            </h3>
+            <p style="color: var(--text-secondary); font-size: 0.92rem;">
+              Ayuda a calibrar los modelos de detección satelital marcando un punto y subiendo una fotografía.
+            </p>
+          </div>
+          <a class="btn-cta-large" href="report.html">
+            <span>📍 Compartir Fotos de Terreno</span>
+            <span class="mono">→</span>
+          </a>
+        </div>
+      </section>
+
+      <!-- SECCIÓN 03: DESAFÍOS ABIERTOS -->
+      <section class="cp-section" id="section-challenges" style="border-bottom: none;">
+        <div class="cp-grid">
+          <aside class="cp-sidebar">
+            <span class="cp-section-num mono">03 / Desafíos Abiertos</span>
+            <h2 class="cp-section-title">Lo Que Se Necesita Para Escalar</h2>
+            <p class="cp-sidebar-note">
+              Escalar desde la línea base regional de Atacama hacia un monitoreo global continuo de residuos textiles.
+            </p>
+          </aside>
+
+          <div class="cp-content">
+            <p class="cp-lead">
+              El objetivo final de este proyecto es construir un flujo capaz de monitorear de forma regular las principales regiones de vertido textil del mundo. Escalar más allá de las arenas áridas del desierto de Atacama implica resolver cinco desafíos centrales: recopilar verdad terreno local en distintos entornos, mejorar precisión y cobertura sin depender de sensores de difícil acceso, reemplazar la frágil detección multi-resolución, unificar el flujo en un proceso reproducible y traducir la superficie en tonelaje y carbono.
+            </p>
+
+            <div class="cp-future-list">
+              <div class="cp-future-item">
+                <h4 class="mono">01 // Superar el Cuello de Botella de Verdad Terreno</h4>
+                <p>
+                  Los modelos entrenados en desierto hiperárido no se transfieren directamente a regiones con vegetación, nubosidad estacional o prácticas de descarte distintas. Expandirse de forma fiable fuera de Chile requiere colaborar con comunidades locales, investigadores y observadores en terreno para reunir fotos georreferenciadas y verificar sitios activos en cada nuevo entorno.
+                </p>
+              </div>
+
+              <div class="cp-future-item">
+                <h4 class="mono">02 // Mejorar Precisión y Cobertura a Escala</h4>
+                <p>
+                  Ejecutar el flujo sin un límite de proyecto estricto exige detectar acumulaciones más pequeñas y delgadas manteniendo bajo control los falsos positivos. Sumar más satélites conlleva compromisos prácticos: los sensores abiertos con buenas bandas espectrales suelen tener baja resolución espacial, mientras las misiones hiperespectrales de mayor detalle (como PRISMA) aún presentan fuertes barreras técnicas y de acceso para un investigador independiente.
+                </p>
+              </div>
+
+              <div class="cp-future-item">
+                <h4 class="mono">03 // Cerrar la Brecha de Resolución de 0,5 m → 10 m</h4>
+                <p>
+                  Adaptar un modelo YOLO entrenado en imágenes comerciales de 0,5 m hacia datos Sentinel de 10 m funciona bien como filtro secundario dentro de un área definida, pero difícilmente resistirá sin fronteras de proyecto o al buscar pilas degradadas en otros climas. Los nuevos modelos abiertos de visión y fundación geoespacial (como <a href="https://terra-horizon.eu/innovations/" target="_blank" rel="noopener noreferrer">Terra Horizon</a>) ofrecen una ruta prometedora sin depender tanto de imágenes submétricas costosas.
+                </p>
+              </div>
+
+              <div class="cp-future-item">
+                <h4 class="mono">04 // Unificar el Flujo de Trabajo</h4>
+                <p>
+                  Hoy este flujo abarca cuatro entornos distintos: Google Earth Engine (desacoplado en exportaciones por etapas para respetar límites de memoria y cuota no comercial), CUDA PyTorch, QGIS y Google Earth Pro. Consolidarlos en un único flujo reproducible es el paso final antes de extender el monitoreo a otros corredores áridos de vertido.
+                </p>
+              </div>
+
+              <div class="cp-future-item cp-future-item--full">
+                <h4 class="mono">05 // Traducir Superficie en Tonelaje y Carbono</h4>
+                <p>
+                  Las imágenes satelitales capturan área superficial en dos dimensiones, no la profundidad ni la densidad de las pilas. Convertir las huellas en tonelaje fiable—y escalar desde montículos secos en Atacama hacia vertederos húmedos y compactados en regiones como Ghana—requiere combinar detecciones satelitales con datos locales de elevación (como fotogrametría con drones o imágenes estéreo) y factores regionales de densidad aparente. Con rangos de masa sólidos, los modelos de ciclo de vida podrán estimar tanto el carbono incorporado en la fabricación como las emisiones por quema a cielo abierto y degradación.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- ========================================================================
+       PIE DE PÁGINA COMPARTIDO
+       ======================================================================== -->
+  <footer class="site-footer mono">
+    <div>WHEREONEARTH.FASHION // MONITOREO INDEPENDIENTE DE RESIDUOS TEXTILES — YITING (KAY) CHEN</div>
+    <div>IMPULSADO POR GOOGLE EARTH ENGINE Y KOBOTOOLBOX</div>
+  </footer>
+
+  <script src="../config.js"></script>
+  <script src="../app.js"></script>
+</body>
+</html>

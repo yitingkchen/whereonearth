@@ -6,33 +6,48 @@ const CFG = window.SITE_CONFIG || {};
 const PAGE_LOAD_TS = Date.now();
 
 // 1. Initialize External Links & Embeds from config.js
+function loadGeeApp(which) {
+  if (which === 'app1' && CFG.APP1_SPLIT_COMPARE_URL) {
+    const gate = document.getElementById('app1-click-gate');
+    const iframe = document.getElementById('gee-app-iframe');
+    if (gate) gate.style.display = 'none';
+    if (iframe) {
+      iframe.src = CFG.APP1_SPLIT_COMPARE_URL;
+      iframe.style.display = 'block';
+    }
+  } else if (which === 'app2' && CFG.APP2_SUBMIT_DUMP_URL) {
+    const gate = document.getElementById('app2-click-gate');
+    const iframe = document.getElementById('app2-live-iframe');
+    if (gate) gate.style.display = 'none';
+    if (iframe) {
+      iframe.src = CFG.APP2_SUBMIT_DUMP_URL;
+      iframe.style.display = 'block';
+    }
+  }
+}
+
 function initSiteWiring() {
-  const app1Iframe = document.getElementById('gee-app-iframe');
   const app1Link = document.getElementById('link-app1-external');
-  if (CFG.APP1_SPLIT_COMPARE_URL) {
-    if (app1Iframe) app1Iframe.src = CFG.APP1_SPLIT_COMPARE_URL;
-    if (app1Link) app1Link.href = CFG.APP1_SPLIT_COMPARE_URL;
+  if (CFG.APP1_SPLIT_COMPARE_URL && app1Link) {
+    app1Link.href = CFG.APP1_SPLIT_COMPARE_URL;
   }
 
-  const githubLink = document.getElementById('link-github-repo');
-  if (githubLink && CFG.GITHUB_REPO_URL) {
-    githubLink.href = CFG.GITHUB_REPO_URL;
+  const linkedinLink = document.getElementById('link-linkedin');
+  if (linkedinLink && CFG.LINKEDIN_URL && CFG.LINKEDIN_URL !== '[INSERT_LINKEDIN_URL]') {
+    linkedinLink.href = CFG.LINKEDIN_URL;
   }
 
-  // Page 2: KoboToolbox & GEE App 2
+  // Page 2: KoboToolbox & GEE App 2 (click-gated)
   const koboIframe = document.getElementById('kobo-live-iframe');
   if (koboIframe && CFG.KOBO_FORM_URL) {
     koboIframe.src = CFG.KOBO_FORM_URL;
   }
 
-  const app2Iframe = document.getElementById('app2-live-iframe');
+  const app2Gate = document.getElementById('app2-click-gate');
   const app2Pending = document.getElementById('app2-pending-notice');
-  if (app2Iframe || app2Pending) {
+  if (app2Gate || app2Pending) {
     if (CFG.APP2_SUBMIT_DUMP_URL) {
-      if (app2Iframe) {
-        app2Iframe.src = CFG.APP2_SUBMIT_DUMP_URL;
-        app2Iframe.style.display = 'block';
-      }
+      if (app2Gate) app2Gate.style.display = 'flex';
       if (app2Pending) app2Pending.style.display = 'none';
       setReportMode('app2');
     } else {
@@ -55,6 +70,24 @@ function initSiteWiring() {
       script.async = true;
       script.defer = true;
       document.head.appendChild(script);
+    }
+  }
+
+  // Optional Google Analytics 4 (loads across all pages when GA_MEASUREMENT_ID is set)
+  if (CFG.GA_MEASUREMENT_ID) {
+    const gaId = CFG.GA_MEASUREMENT_ID.trim();
+    if (gaId) {
+      const gaScript = document.createElement('script');
+      gaScript.src = `https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(gaId)}`;
+      gaScript.async = true;
+      document.head.appendChild(gaScript);
+
+      window.dataLayer = window.dataLayer || [];
+      window.gtag = function gtag() {
+        window.dataLayer.push(arguments);
+      };
+      window.gtag('js', new Date());
+      window.gtag('config', gaId);
     }
   }
 }
@@ -112,158 +145,9 @@ window.addEventListener('scroll', () => {
   stickyNav.classList.toggle('is-pinned', rect.top <= 1);
 });
 
-// 4. Section 02.B: Year-to-Year Comparison Toggle (Live GEE App 1 vs. 0.6m Slider)
-function setMapMode(mode) {
-  const simBox = document.getElementById('split-map-simulated');
-  const iframeBox = document.getElementById('split-map-iframe');
-  const btnSim = document.getElementById('btn-mode-sim');
-  const btnIframe = document.getElementById('btn-mode-iframe');
-
-  if (mode === 'simulated') {
-    iframeBox.style.display = 'none';
-    simBox.style.display = 'block';
-    btnIframe.classList.remove('active');
-    btnSim.classList.add('active');
-  } else {
-    simBox.style.display = 'none';
-    iframeBox.style.display = 'block';
-    btnSim.classList.remove('active');
-    btnIframe.classList.add('active');
-  }
-}
-
-// 5. Interactive 0.6m 2019 vs 2025 Split-Panel Curtain
-const splitFrame = document.getElementById('split-map-simulated');
-const splitDivider = document.getElementById('split-divider');
-const layerBefore = document.getElementById('layer-before');
-let isDraggingSplit = false;
-
-function updateSplitPosition(clientX) {
-  if (!splitFrame || !splitDivider || !layerBefore) return;
-  const rect = splitFrame.getBoundingClientRect();
-  let offsetX = clientX - rect.left;
-  offsetX = Math.max(24, Math.min(rect.width - 24, offsetX));
-  const percent = (offsetX / rect.width) * 100;
-
-  splitDivider.style.left = `${percent}%`;
-  layerBefore.style.clipPath = `inset(0 ${100 - percent}% 0 0)`;
-}
-
-if (splitDivider && splitFrame) {
-  splitDivider.addEventListener('mousedown', () => {
-    isDraggingSplit = true;
-  });
-  window.addEventListener('mouseup', () => {
-    isDraggingSplit = false;
-  });
-  window.addEventListener('mousemove', (e) => {
-    if (!isDraggingSplit) return;
-    updateSplitPosition(e.clientX);
-  });
-
-  splitFrame.addEventListener('click', (e) => {
-    if (e.target.closest('.gee-scene-selector')) return;
-    updateSplitPosition(e.clientX);
-  });
-
-  splitDivider.addEventListener('touchstart', () => {
-    isDraggingSplit = true;
-  });
-  window.addEventListener('touchend', () => {
-    isDraggingSplit = false;
-  });
-  window.addEventListener('touchmove', (e) => {
-    if (!isDraggingSplit || !e.touches[0]) return;
-    updateSplitPosition(e.touches[0].clientX);
-  });
-}
-
-// 5b. About Section: Before/After Filtering 1:1 Comparison Slider
-(function initFilterCompareSlider() {
-  const slider = document.getElementById('filter-compare-slider');
-  if (!slider) return;
-
-  let currentPct = 50;
-  let dragging = false;
-
-  function setPct(pct) {
-    currentPct = Math.max(0, Math.min(100, pct));
-    slider.style.setProperty('--pos', `${currentPct.toFixed(2)}%`);
-    slider.setAttribute('aria-valuenow', String(Math.round(currentPct)));
-  }
-
-  function updateFromClientX(clientX) {
-    const rect = slider.getBoundingClientRect();
-    if (!rect.width) return;
-    setPct(((clientX - rect.left) / rect.width) * 100);
-  }
-
-  slider.addEventListener('pointerdown', (e) => {
-    dragging = true;
-    slider.setPointerCapture(e.pointerId);
-    updateFromClientX(e.clientX);
-  });
-
-  slider.addEventListener('pointermove', (e) => {
-    if (!dragging) return;
-    updateFromClientX(e.clientX);
-  });
-
-  slider.addEventListener('pointerup', (e) => {
-    dragging = false;
-    if (slider.hasPointerCapture(e.pointerId)) {
-      slider.releasePointerCapture(e.pointerId);
-    }
-  });
-
-  slider.addEventListener('pointercancel', () => {
-    dragging = false;
-  });
-
-  slider.addEventListener('keydown', (e) => {
-    const step = e.shiftKey ? 10 : 2;
-    if (e.key === 'ArrowLeft') {
-      e.preventDefault();
-      setPct(currentPct - step);
-    } else if (e.key === 'ArrowRight') {
-      e.preventDefault();
-      setPct(currentPct + step);
-    }
-  });
-})();
-
-const HOTSPOT_SCENES = {
-  view1: {
-    before: 'assets/Atacama_0.6_view1_2019.jpg',
-    after: 'assets/Atacama_0.6_view1_2025.jpg',
-  },
-  view2: {
-    before: 'assets/Atacama_0.6_view2_2019.jpg',
-    after: 'assets/Atacama_0.6_view2_2025.jpg',
-  },
-  view3: {
-    before: 'assets/Atacama_0.6_view3_2019.jpg',
-    after: 'assets/Atacama_0.6_view3_2025.jpg',
-  },
-  overview: {
-    before: 'assets/overview2019_gray_contrast.jpeg',
-    after: 'assets/overview2025_gray_contrast.jpeg',
-  },
-};
-
-function setHotspotView(sceneKey, btnEl) {
-  const scene = HOTSPOT_SCENES[sceneKey];
-  if (!scene) return;
-  document.getElementById('img-before').src = scene.before;
-  document.getElementById('img-after').src = scene.after;
-
-  const parent = btnEl.parentElement;
-  parent.querySelectorAll('.scene-btn').forEach((b) => b.classList.remove('active'));
-  btnEl.classList.add('active');
-}
-
-// 6. Page 2: Report Mode Toggle (GEE App 2 vs. Direct KoboToolbox Form)
+// 4. Page 2: Report Mode Toggle (GEE App 2 vs. Direct KoboToolbox Form)
 function setReportMode(mode) {
+  const isEs = document.documentElement.lang === 'es';
   const koboPanel = document.getElementById('report-kobo-panel');
   const app2Panel = document.getElementById('report-app2-panel');
   const btnKobo = document.getElementById('btn-report-kobo');
@@ -276,7 +160,11 @@ function setReportMode(mode) {
     app2Panel.style.display = 'block';
     btnKobo.classList.remove('active');
     btnApp2.classList.add('active');
-    if (titleEl) titleEl.textContent = '2026 Potential Dumps Map (GEE App 2)';
+    if (titleEl) {
+      titleEl.textContent = isEs
+        ? 'Mapa de Posibles Vertederos 2026 (GEE App 2)'
+        : '2026 Potential Dumps Map (GEE App 2)';
+    }
     if (extLink) {
       extLink.href = CFG.APP2_SUBMIT_DUMP_URL || CFG.KOBO_FORM_URL || '#';
       extLink.style.display = CFG.APP2_SUBMIT_DUMP_URL ? 'inline-flex' : 'none';
@@ -286,7 +174,11 @@ function setReportMode(mode) {
     koboPanel.style.display = 'block';
     btnApp2.classList.remove('active');
     btnKobo.classList.add('active');
-    if (titleEl) titleEl.textContent = 'KoboToolbox Geopoint & Photo Form';
+    if (titleEl) {
+      titleEl.textContent = isEs
+        ? 'Formulario KoboToolbox de Coordenadas y Foto'
+        : 'KoboToolbox Geopoint & Photo Form';
+    }
     if (extLink) {
       extLink.href = CFG.KOBO_FORM_URL || '#';
       extLink.style.display = 'inline-flex';
@@ -297,14 +189,16 @@ function setReportMode(mode) {
 // 7. Page 3: Contact Form Handler with Anti-Spam Checks
 async function handleContactSubmit(event) {
   event.preventDefault();
+  const isEs = document.documentElement.lang === 'es';
   const statusEl = document.getElementById('contact-status');
-  const honeypot = document.getElementById('contact-website')?.value || '';
+  const botcheckEl = document.getElementById('contact-website');
+  const isBot = botcheckEl ? (botcheckEl.type === 'checkbox' ? botcheckEl.checked : Boolean(botcheckEl.value)) : false;
   const name = document.getElementById('contact-name').value.trim();
   const email = document.getElementById('contact-email').value.trim();
   const message = document.getElementById('contact-message').value.trim();
 
-  // Bot trap 1: hidden honeypot field filled
-  if (honeypot) {
+  // Bot trap 1: hidden honeypot field triggered
+  if (isBot) {
     return;
   }
 
@@ -312,7 +206,9 @@ async function handleContactSubmit(event) {
   if (Date.now() - PAGE_LOAD_TS < 2000) {
     statusEl.style.display = 'block';
     statusEl.style.color = '#f87171';
-    statusEl.textContent = 'Please wait a moment before submitting.';
+    statusEl.textContent = isEs
+      ? 'Por favor espera un momento antes de enviar.'
+      : 'Please wait a moment before submitting.';
     return;
   }
 
@@ -320,8 +216,18 @@ async function handleContactSubmit(event) {
 
   if (CFG.CONTACT_FORM_ENDPOINT) {
     statusEl.style.color = 'var(--text-secondary)';
-    statusEl.textContent = 'Sending message...';
-    const payload = { name, email, message, _gotcha: honeypot };
+    statusEl.textContent = isEs ? 'Enviando mensaje...' : 'Sending message...';
+    const payload = {
+      name,
+      email,
+      message,
+      botcheck: false,
+      subject: 'New inquiry from whereonearth.fashion',
+      from_name: 'whereonearth.fashion Contact Form',
+    };
+    if (CFG.WEB3FORMS_ACCESS_KEY) {
+      payload.access_key = CFG.WEB3FORMS_ACCESS_KEY;
+    }
     const turnstileToken = event.target.querySelector('[name="cf-turnstile-response"]')?.value;
     if (turnstileToken) {
       payload['cf-turnstile-response'] = turnstileToken;
@@ -333,32 +239,66 @@ async function handleContactSubmit(event) {
         headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
         body: JSON.stringify(payload),
       });
-      if (!res.ok) throw new Error('Request failed');
+      const data = await res.json();
+      if (!res.ok || data.success === false) {
+        throw new Error(data.message || 'Request failed');
+      }
       statusEl.style.color = 'var(--accent-secondary)';
-      statusEl.textContent = '✓ Message sent! Thank you for reaching out.';
+      statusEl.textContent = isEs
+        ? '✓ ¡Mensaje enviado! Gracias por escribir.'
+        : '✓ Message sent! Thank you for reaching out.';
       event.target.reset();
     } catch (err) {
       statusEl.style.color = '#f87171';
-      statusEl.textContent = 'Could not send via form endpoint. Please open an issue on GitHub.';
+      statusEl.textContent = isEs
+        ? 'No se pudo enviar el mensaje en este momento. Por favor conéctate por LinkedIn.'
+        : 'Could not send message right now. Please connect on LinkedIn instead.';
     }
     return;
   }
 
-  if (CFG.CONTACT_EMAIL) {
-    const subject = encodeURIComponent(`[whereonearth.fashion] Inquiry from ${name}`);
-    const body = encodeURIComponent(`Name: ${name}\nEmail: ${email}\n\n${message}`);
-    window.location.href = `mailto:${CFG.CONTACT_EMAIL}?subject=${subject}&body=${body}`;
-    statusEl.style.color = 'var(--accent-secondary)';
-    statusEl.textContent = `Opening email draft to ${CFG.CONTACT_EMAIL}...`;
-    return;
-  }
-
   statusEl.style.color = 'var(--accent-cta)';
-  statusEl.innerHTML = `Contact endpoint not configured yet. Please reach out via <a href="${CFG.GITHUB_REPO_URL}/issues" target="_blank" rel="noopener noreferrer">GitHub Issues ↗</a>.`;
+  statusEl.textContent = isEs
+    ? 'El formulario aún no está configurado. Por favor contáctame por LinkedIn.'
+    : 'Contact form endpoint not configured yet. Please connect via LinkedIn.';
+}
+
+// 6. Preserve Current Section When Switching Language (EN <-> ES)
+function getCurrentHomeSectionId() {
+  const sectionIds = [
+    'section-challenges',
+    'technical-limits',
+    'atacama-emergent',
+    'atacama-compare',
+    'atacama-trend',
+    'section-atacama',
+    'section-about',
+  ];
+  for (const id of sectionIds) {
+    const el = document.getElementById(id);
+    if (el && el.getBoundingClientRect().top <= 180) {
+      return id;
+    }
+  }
+  return '';
+}
+
+function initLanguageSwitcher() {
+  if (!document.getElementById('page-home')) return;
+  document.querySelectorAll('.lang-switch a').forEach((link) => {
+    link.addEventListener('click', (e) => {
+      const sectionId = getCurrentHomeSectionId();
+      if (!sectionId) return;
+      e.preventDefault();
+      const baseHref = link.getAttribute('href').split('#')[0];
+      window.location.href = `${baseHref}#${sectionId}`;
+    });
+  });
 }
 
 // Initialize on load
 document.addEventListener('DOMContentLoaded', () => {
   initSiteWiring();
+  initLanguageSwitcher();
   syncRouteFromHash();
 });

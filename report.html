@@ -20,6 +20,7 @@
 
     <div class="nav-mobile-actions">
       <a class="btn-cta-nav" href="report.html">📍 Share Field Photos</a>
+      <span class="lang-switch mono"><span class="lang-active">EN</span><span>/</span><a href="es/report.html" hreflang="es">ES</a></span>
       <button class="nav-toggle" type="button" aria-label="Toggle navigation menu" onclick="toggleMobileNav(this)">☰</button>
     </div>
 
@@ -28,6 +29,7 @@
       <a class="nav-link" href="index.html#section-atacama">The Atacama</a>
       <a class="nav-link" href="index.html#section-challenges">Open Challenges</a>
       <a class="nav-link" href="contact.html">Contact</a>
+      <span class="lang-switch mono"><span class="lang-active">EN</span><span>/</span><a href="es/report.html" hreflang="es">ES</a></span>
       <a class="btn-cta-nav" href="report.html">
         <span>📍 Share Field Photos</span>
       </a>
@@ -36,7 +38,7 @@
 
   <header class="report-header">
     <div class="cp-container">
-      <span class="cp-section-num mono">Page 02 // Crowdsource Ground-Truth Portal (GEE App 2 + KoboToolbox)</span>
+      <span class="cp-section-num mono">Crowdsource Ground-Truth Portal // GEE App 2 + KoboToolbox</span>
       <h1 style="font-size: clamp(1.8rem, 3.5vw, 2.75rem); margin: 0.4rem 0 0.75rem;">
         Share Ground-Truth Photos
       </h1>
@@ -76,6 +78,18 @@
 
         <!-- Panel A: GEE App 2 ("Submit a Dump") -->
         <div id="report-app2-panel">
+          <div class="gee-click-gate gee-click-gate--app2" id="app2-click-gate" style="display: none;">
+            <span class="cp-card-tag mono">INTERACTIVE GOOGLE EARTH ENGINE APP</span>
+            <h3>2026 Potential Dumps Map</h3>
+            <p>
+              Inspect potential 2026 dump clusters on satellite imagery, click anywhere to drop a pin, and open the KoboToolbox form with coordinates pre-filled.
+            </p>
+            <button type="button" class="btn-cta-large" onclick="loadGeeApp('app2')">
+              <span>Load Interactive Map</span>
+              <span class="mono">→</span>
+            </button>
+          </div>
+
           <iframe
             id="app2-live-iframe"
             class="kobo-embed-frame"
@@ -140,7 +154,7 @@
   </main>
 
   <footer class="site-footer mono">
-    <div>WHEREONEARTH.FASHION // ATACAMA TEXTILE WASTE OBSERVATORY — YITING (KAY) CHEN</div>
+    <div>WHEREONEARTH.FASHION // INDEPENDENT TEXTILE WASTE MONITORING — YITING (KAY) CHEN</div>
     <div>POWERED BY GOOGLE EARTH ENGINE &amp; KOBOTOOLBOX</div>
   </footer>
 

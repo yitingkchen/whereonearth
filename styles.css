@@ -176,9 +176,9 @@ a {
 /* Landing Bottom HR Imagery Thumbnails */
 .hero-thumbs-grid {
   display: grid;
-  grid-template-columns: repeat(4, minmax(195px, 225px));
+  grid-template-columns: repeat(4, minmax(0, 225px));
   justify-content: space-between;
-  gap: 2.25rem;
+  gap: clamp(0.75rem, 2vw, 2.25rem);
   max-width: 1100px;
   border-top: 1px solid rgba(255, 255, 255, 0.22);
   padding-top: 1.35rem;
@@ -354,6 +354,33 @@ a {
   color: var(--accent-cta);
 }
 
+.lang-switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.76rem;
+  color: var(--text-muted);
+  border: 1px solid var(--border-hairline);
+  padding: 0.25rem 0.55rem;
+  border-radius: 4px;
+  background: var(--bg-secondary);
+}
+
+.lang-switch a {
+  color: var(--text-secondary);
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.lang-switch a:hover {
+  color: var(--text-primary);
+}
+
+.lang-switch .lang-active {
+  color: var(--accent-cta);
+  font-weight: 700;
+}
+
 .btn-cta-nav {
   background-color: var(--accent-cta);
   color: var(--accent-cta-text);
@@ -408,6 +435,7 @@ a {
 .cp-section {
   border-bottom: 1px solid var(--border-hairline);
   padding: 5rem 0;
+  scroll-margin-top: 76px;
 }
 
 .cp-grid {
@@ -460,6 +488,50 @@ a {
   font-weight: 400;
 }
 
+.cp-one-col {
+  display: flex;
+  flex-direction: column;
+  gap: 1.1rem;
+  color: var(--text-secondary);
+  font-size: 0.98rem;
+  line-height: 1.65;
+}
+
+.cp-bullet-list {
+  list-style: disc;
+  padding-left: 1.35rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.cp-bullet-list li strong {
+  color: var(--text-primary);
+}
+
+.cp-pipeline-lead {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  padding-top: 0.5rem;
+}
+
+.cp-pipeline-lead p {
+  color: var(--text-secondary);
+  font-size: 0.96rem;
+  line-height: 1.6;
+}
+
+.atacama-full-lead {
+  margin-top: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.95rem;
+  color: var(--text-secondary);
+  font-size: 0.98rem;
+  line-height: 1.65;
+}
+
 .cp-two-col {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -508,13 +580,12 @@ a {
 }
 
 .cp-figure-row {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 1.75rem;
-  align-items: center;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
   border: 1px solid var(--border-hairline);
   background: var(--bg-secondary);
-  padding: 1.25rem;
+  padding: 1.5rem;
 }
 
 .filter-compare {
@@ -611,7 +682,8 @@ a {
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  padding: 0.5rem;
+  gap: 1rem;
+  padding: 0.25rem 0 0;
 }
 
 .about-credits {
@@ -722,6 +794,42 @@ a {
   height: 100%;
   border: 0;
   display: block;
+}
+
+.gee-click-gate {
+  width: 100%;
+  height: 100%;
+  min-height: 460px;
+  padding: 2.5rem 2rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 0.9rem;
+  background-color: var(--bg-secondary);
+}
+
+.gee-click-gate--app1 {
+  background-color: var(--bg-secondary);
+}
+
+.gee-click-gate--app2 {
+  height: 760px;
+  border: 1px solid var(--border-hairline);
+  background-color: var(--bg-secondary);
+}
+
+.gee-click-gate h3 {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.gee-click-gate p {
+  max-width: 520px;
+  font-size: 0.95rem;
+  color: var(--text-secondary);
 }
 
 .split-map-frame {
@@ -944,6 +1052,62 @@ a {
   color: var(--text-secondary);
 }
 
+.trend-takeaway-box {
+  margin-top: 1.15rem;
+  padding: 1rem 1.25rem;
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-hairline);
+  border-left: 3px solid var(--accent-cta);
+  font-size: 0.9rem;
+  line-height: 1.6;
+  color: var(--text-secondary);
+}
+
+.trend-takeaway-box strong {
+  color: var(--text-primary);
+}
+
+/* Compact Embedded Google Map Locator (Section 02 / The Atacama) */
+.atacama-intro-grid {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: 2rem;
+  align-items: start;
+  margin-top: 0.85rem;
+}
+
+.atacama-intro-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+  color: var(--text-secondary);
+  font-size: 1rem;
+}
+
+.atacama-locator-card {
+  border: 1px solid var(--border-strong);
+  background: var(--bg-secondary);
+  overflow: hidden;
+}
+
+.atacama-locator-card iframe {
+  width: 100%;
+  height: 230px;
+  border: 0;
+  display: block;
+}
+
+.atacama-locator-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.55rem 0.85rem;
+  border-top: 1px solid var(--border-hairline);
+  font-size: 0.72rem;
+  color: var(--text-secondary);
+}
+
 .atacama-subhead {
   display: flex;
   flex-wrap: wrap;
@@ -970,10 +1134,40 @@ a {
 }
 
 .trend-layout {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.trend-read-card {
   display: grid;
-  grid-template-columns: 1.35fr 0.65fr;
-  gap: 1.75rem;
-  align-items: stretch;
+  grid-template-columns: 280px 1fr;
+  gap: 2rem;
+  align-items: start;
+  border: 1px solid var(--border-hairline);
+  background: var(--bg-secondary);
+  padding: 1.5rem 1.75rem;
+}
+
+.trend-read-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.trend-read-meta h3 {
+  font-size: 1.15rem;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.trend-read-body {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5rem;
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+  line-height: 1.6;
 }
 
 .video-frame-card {
@@ -1024,6 +1218,7 @@ a {
   padding: 1.75rem;
   background: var(--bg-secondary);
   border: 1px solid var(--border-hairline);
+  scroll-margin-top: 76px;
 }
 
 .tech-notes-head {
@@ -1176,6 +1371,7 @@ a {
 }
 
 @media (max-width: 960px) {
+  .atacama-intro-grid,
   .atacama-stats-grid,
   .cp-grid,
   .cp-two-col,
@@ -1183,10 +1379,15 @@ a {
   .cp-figure-row,
   .cp-future-list,
   .trend-layout,
+  .trend-read-card,
+  .trend-read-body,
   .emergent-grid,
   .kobo-layout,
   .contact-grid {
     grid-template-columns: 1fr;
+  }
+  .hero {
+    background-attachment: scroll;
   }
   .cp-sidebar {
     position: static;
@@ -1195,7 +1396,8 @@ a {
   .split-map-frame {
     height: 500px;
   }
-  .kobo-embed-frame {
+  .kobo-embed-frame,
+  .gee-click-gate--app2 {
     height: 640px;
   }
 }
@@ -1229,7 +1431,8 @@ a {
   .nav-links.is-open {
     display: flex;
   }
-  .nav-links .btn-cta-nav {
+  .nav-links .btn-cta-nav,
+  .nav-links .lang-switch {
     display: none;
   }
   .hero {
@@ -1249,7 +1452,37 @@ a {
     gap: 0.85rem;
     margin-top: 1.25rem;
   }
+  .mobile-atacama-thumbs .hero-thumb-credit {
+    white-space: normal;
+    font-size: 0.58rem;
+  }
+  .video-caption-bar {
+    flex-wrap: wrap;
+  }
   .report-header {
     padding-top: 5.5rem;
+  }
+}
+
+@media (max-width: 600px) {
+  .cp-section {
+    padding: 3.25rem 0;
+  }
+  .kobo-form-card {
+    padding: 1.1rem;
+  }
+  .map-controls-bar {
+    width: 100%;
+  }
+  .map-mode-pills {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+  }
+  .map-mode-pill {
+    text-align: left;
+  }
+  .contact-grid {
+    padding: 1.25rem;
   }
 }

@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="earth-genome">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Compartir Fotos de Terreno — Where On Earth</title>
+  <meta name="description" content="Envía fotografías georreferenciadas de vertederos textiles para calibrar las detecciones satelitales en el desierto de Atacama y en todo el mundo." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../styles.css" />
+</head>
+<body>
+
+  <nav class="sticky-nav is-pinned">
+    <a class="nav-brand" href="index.html">
+      <span class="nav-brand-dot"></span>
+      <span>whereonearth.fashion</span>
+    </a>
+
+    <div class="nav-mobile-actions">
+      <a class="btn-cta-nav" href="report.html">📍 Compartir Fotos</a>
+      <span class="lang-switch mono"><a href="../report.html" hreflang="en">EN</a><span>/</span><span class="lang-active">ES</span></span>
+      <button class="nav-toggle" type="button" aria-label="Abrir menú de navegación" onclick="toggleMobileNav(this)">☰</button>
+    </div>
+
+    <div class="nav-links">
+      <a class="nav-link" href="index.html#section-about">Acerca de</a>
+      <a class="nav-link" href="index.html#section-atacama">El Atacama</a>
+      <a class="nav-link" href="index.html#section-challenges">Desafíos Abiertos</a>
+      <a class="nav-link" href="contact.html">Contacto</a>
+      <span class="lang-switch mono"><a href="../report.html" hreflang="en">EN</a><span>/</span><span class="lang-active">ES</span></span>
+      <a class="btn-cta-nav" href="report.html">
+        <span>📍 Compartir Fotos de Terreno</span>
+      </a>
+    </div>
+  </nav>
+
+  <header class="report-header">
+    <div class="cp-container">
+      <span class="cp-section-num mono">Portal Colaborativo de Verdad Terreno // GEE App 2 + KoboToolbox</span>
+      <h1 style="font-size: clamp(1.8rem, 3.5vw, 2.75rem); margin: 0.4rem 0 0.75rem;">
+        Compartir Fotos de Terreno
+      </h1>
+      <p style="max-width: 780px; color: var(--text-secondary); font-size: 1.05rem;">
+        Marca la ubicación exacta en el mapa, adjunta una fotografía en terreno y envíala. Cada registro alimenta directamente nuestra base de datos en KoboToolbox para validar detecciones satelitales, tanto en el desierto de Atacama como en cualquier parte del mundo.
+      </p>
+    </div>
+  </header>
+
+  <main class="cp-container">
+    <div class="kobo-layout">
+
+      <!-- Columna izquierda: GEE App 2 + Formulario KoboToolbox -->
+      <div class="kobo-form-card">
+        <div class="kobo-badge-row">
+          <div>
+            <span class="mono" style="font-size: 0.75rem; color: var(--accent-cta); text-transform: uppercase;">
+              Registro de Observación en Terreno
+            </span>
+            <h2 id="report-panel-title" style="font-size: 1.35rem; margin-top: 0.2rem;">Mapa de Posibles Vertederos 2026 (GEE App 2)</h2>
+          </div>
+
+          <div class="map-controls-bar">
+            <div class="map-mode-pills">
+              <button class="map-mode-pill" id="btn-report-app2" onclick="setReportMode('app2')">
+                Mapa 2026 (GEE App 2)
+              </button>
+              <button class="map-mode-pill active" id="btn-report-kobo" onclick="setReportMode('kobo')">
+                Formulario KoboToolbox Directo
+              </button>
+            </div>
+            <a id="link-report-external" href="#" target="_blank" rel="noopener noreferrer" class="btn-outline-sm mono">
+              Abrir en Nueva Pestaña ↗
+            </a>
+          </div>
+        </div>
+
+        <!-- Panel A: GEE App 2 -->
+        <div id="report-app2-panel">
+          <div class="gee-click-gate gee-click-gate--app2" id="app2-click-gate" style="display: none;">
+            <span class="cp-card-tag mono">APLICACIÓN INTERACTIVA DE GOOGLE EARTH ENGINE</span>
+            <h3>Mapa de Posibles Vertederos 2026</h3>
+            <p>
+              Inspecciona posibles focos de vertido 2026 sobre imágenes satelitales, haz clic en cualquier punto para marcar un pin y abre el formulario KoboToolbox con las coordenadas precargadas.
+            </p>
+            <button type="button" class="btn-cta-large" onclick="loadGeeApp('app2')">
+              <span>Cargar Mapa Interactivo</span>
+              <span class="mono">→</span>
+            </button>
+          </div>
+
+          <iframe
+            id="app2-live-iframe"
+            class="kobo-embed-frame"
+            src="about:blank"
+            title="GEE App 2 — Mapa de Posibles Vertederos 2026"
+            style="display: none;"
+            allowfullscreen
+          ></iframe>
+
+          <div id="app2-pending-notice" class="app2-pending-box">
+            <span class="mono" style="color: var(--accent-cta); font-size: 0.78rem;">GEE APP 2 // URL PENDIENTE</span>
+            <h3>Mapa 2026 aún no vinculado</h3>
+            <p style="font-size: 0.9rem; color: var(--text-secondary); max-width: 520px;">
+              Publica <code>Oct-updated/gee_apps/app2_submit_dump.js</code> desde el Code Editor de GEE y pega su URL en <code>config.js</code>.
+            </p>
+            <button type="button" class="btn-cta-nav" onclick="setReportMode('kobo')">
+              Usar Formulario KoboToolbox Directo →
+            </button>
+          </div>
+        </div>
+
+        <!-- Panel B: Formulario KoboToolbox Directo -->
+        <div id="report-kobo-panel" style="display: none;">
+          <iframe
+            id="kobo-live-iframe"
+            class="kobo-embed-frame"
+            src="about:blank"
+            title="Formulario de Reporte KoboToolbox"
+          ></iframe>
+        </div>
+      </div>
+
+      <!-- Barra lateral: Instrucciones y contexto -->
+      <aside style="display: flex; flex-direction: column; gap: 1.5rem;">
+        <div class="cp-card" style="border: 1px solid var(--border-hairline);">
+          <span class="cp-card-tag mono">Cómo Reportar</span>
+          <h3>Dos Formas de Enviar</h3>
+          <p>
+            1. <strong>Mediante GEE App 2:</strong> Revisa las zonas amarillas/rojas de posibles vertederos 2026 en el mapa satelital, haz clic para marcar un punto y abre el formulario Kobo con <code>Map_click</code> precargado.<br /><br />
+            2. <strong>Formulario Directo:</strong> Haz clic en el mapa dentro del formulario KoboToolbox para fijar <code>Map_click</code>, adjunta la foto (<strong>Photo 1</strong>) y envía.
+          </p>
+        </div>
+
+        <div class="cp-card" style="border: 1px solid var(--border-hairline);">
+          <span class="cp-card-tag mono">Reportes Globales Bienvenidos</span>
+          <h3>¿Fuera de Atacama?</h3>
+          <p>
+            Puedes reportar vertederos textiles o de ropa fuera del área de estudio de Atacama, o incluso en otra región o país. Por favor agrega contexto adicional en el campo de comentarios.
+          </p>
+        </div>
+
+        <div class="cp-card" style="border: 1px solid var(--border-hairline);">
+          <span class="cp-card-tag mono">Calibración Satelital</span>
+          <h3>Por Qué Importan las Fotos en Terreno</h3>
+          <p>
+            Una sola fotografía georreferenciada permite verificar si una anomalía espectral detectada por Sentinel-2 corresponde a ropa sintética recién depositada, una cicatriz de quema o escombros de construcción, mejorando directamente nuestros polígonos de entrenamiento.
+          </p>
+        </div>
+      </aside>
+
+    </div>
+  </main>
+
+  <footer class="site-footer mono">
+    <div>WHEREONEARTH.FASHION // MONITOREO INDEPENDIENTE DE RESIDUOS TEXTILES — YITING (KAY) CHEN</div>
+    <div>IMPULSADO POR GOOGLE EARTH ENGINE Y KOBOTOOLBOX</div>
+  </footer>
+
+  <script src="../config.js"></script>
+  <script src="../app.js"></script>
+</body>
+</html>
