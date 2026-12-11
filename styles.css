@@ -196,14 +196,6 @@ a {
   -webkit-user-drag: none;
 }
 
-.hero-thumb-card::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(180deg, transparent 50%, rgba(10, 14, 12, 0.88) 100%);
-  pointer-events: none;
-}
-
 .hero-thumb-bg {
   width: 100%;
   height: 100%;
