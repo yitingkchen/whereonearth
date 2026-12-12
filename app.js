@@ -72,24 +72,6 @@ function initSiteWiring() {
       document.head.appendChild(script);
     }
   }
-
-  // Optional Google Analytics 4 (loads across all pages when GA_MEASUREMENT_ID is set)
-  if (CFG.GA_MEASUREMENT_ID) {
-    const gaId = CFG.GA_MEASUREMENT_ID.trim();
-    if (gaId) {
-      const gaScript = document.createElement('script');
-      gaScript.src = `https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(gaId)}`;
-      gaScript.async = true;
-      document.head.appendChild(gaScript);
-
-      window.dataLayer = window.dataLayer || [];
-      window.gtag = function gtag() {
-        window.dataLayer.push(arguments);
-      };
-      window.gtag('js', new Date());
-      window.gtag('config', gaId);
-    }
-  }
 }
 
 // 2. Three-Page View Switching ('home' | 'report' | 'contact')

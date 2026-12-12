@@ -20,8 +20,6 @@ window.SITE_CONFIG = {
   WEB3FORMS_ACCESS_KEY: 'e1cfd92e-d501-4689-970e-6dbafb54d8a5',
   // Optional Cloudflare Turnstile site key for bot protection (when using Formspree/Web3Forms)
   TURNSTILE_SITE_KEY: '0x4AAAAAAGps0I_-HQKPSX6P',
-  // Optional Google Analytics 4 Measurement ID (e.g. 'G-XXXXXXXXXX')
-  GA_MEASUREMENT_ID: 'G-NG5MCY7BRM',
   // Optional lightweight preview passcode (set to '' to make site public)
   PREVIEW_PASSCODE: '',
   LINKEDIN_URL: 'https://www.linkedin.com/in/kay-chen-921b99/',
