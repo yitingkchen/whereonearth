@@ -23,6 +23,6 @@ window.SITE_CONFIG = {
   // Optional Google Analytics 4 Measurement ID (e.g. 'G-XXXXXXXXXX')
   GA_MEASUREMENT_ID: 'G-NG5MCY7BRM',
   // Optional lightweight preview passcode (set to '' to make site public)
-  PREVIEW_PASSCODE: '1234',
+  PREVIEW_PASSCODE: '',
   LINKEDIN_URL: 'https://www.linkedin.com/in/kay-chen-921b99/',
 };
