@@ -3,12 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="robots" content="noindex, nofollow" />
   <title>Compartir Fotos de Terreno — Where On Earth</title>
   <meta name="description" content="Envía fotografías georreferenciadas de vertederos textiles para calibrar las detecciones satelitales en el desierto de Atacama y en todo el mundo." />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg" />
   <link rel="stylesheet" href="../styles.css" />
 </head>
@@ -90,6 +86,9 @@
               <span>Cargar Mapa Interactivo</span>
               <span class="mono">→</span>
             </button>
+            <p class="embed-consent-note">
+              Contenido externo de Google. Al hacer clic para cargar, tu dirección IP y datos del navegador se transmitirán a servidores de Google y pueden establecerse cookies. Consulta nuestra <a href="privacy.html">Política de Privacidad</a> para más detalles.
+            </p>
           </div>
 
           <iframe
@@ -115,11 +114,26 @@
 
         <!-- Panel B: Formulario KoboToolbox Directo -->
         <div id="report-kobo-panel" style="display: none;">
+          <div class="gee-click-gate gee-click-gate--app2" id="kobo-click-gate">
+            <span class="cp-card-tag mono">FORMULARIO EXTERNO DE FOTOS EN TERRENO</span>
+            <h3>Formulario de Envío KoboToolbox</h3>
+            <p>
+              Marca un punto en el mapa, adjunta una fotografía georreferenciada y agrega contexto del sitio.
+            </p>
+            <button type="button" class="btn-cta-large" onclick="loadGeeApp('kobo')">
+              <span>Cargar Formulario de Envío</span>
+              <span class="mono">→</span>
+            </button>
+            <p class="embed-consent-note">
+              Formulario externo alojado por KoboToolbox (ee.kobotoolbox.org). Al hacer clic para cargar, tu dirección IP, datos del navegador y cualquier foto o coordenada que envíes se transmitirán a KoboToolbox, y pueden utilizarse cookies o almacenamiento del navegador. Consulta nuestra <a href="privacy.html">Política de Privacidad</a> para más detalles.
+            </p>
+          </div>
           <iframe
             id="kobo-live-iframe"
             class="kobo-embed-frame"
             src="about:blank"
             title="Formulario de Reporte KoboToolbox"
+            style="display: none;"
           ></iframe>
         </div>
       </div>
@@ -160,7 +174,7 @@
 
   <footer class="site-footer mono">
     <div>WHEREONEARTH.FASHION // MONITOREO INDEPENDIENTE DE RESIDUOS TEXTILES — YITING (KAY) CHEN</div>
-    <div>IMPULSADO POR GOOGLE EARTH ENGINE Y KOBOTOOLBOX</div>
+    <div>IMPULSADO POR GOOGLE EARTH ENGINE Y KOBOTOOLBOX · <a href="privacy.html">Política de Privacidad</a></div>
   </footer>
 
   <script src="../config.js"></script>

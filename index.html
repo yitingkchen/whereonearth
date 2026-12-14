@@ -3,12 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="robots" content="noindex, nofollow" />
   <title>Where On Earth — Tracking Textile Waste From Space</title>
   <meta name="description" content="Tracking fast-fashion textile waste globally, starting first in the Atacama Desert, from orbit using Sentinel-2 spectral unmixing, Sentinel-1 SAR, Google Earth Engine, and community ground-truth reporting." />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
   <link rel="stylesheet" href="styles.css" />
 </head>
@@ -177,13 +173,13 @@
               >
                 <img
                   class="filter-compare-img"
-                  src="assets/after-filtering.webp"
+                  src="assets/split-after-filtering.webp"
                   alt="Refined textile waste polygons after hex-grid persistence and secondary YOLO gate"
                   draggable="false"
                 />
                 <img
                   class="filter-compare-img filter-compare-before"
-                  src="assets/before-filtering.webp"
+                  src="assets/split-before-filtering.webp"
                   alt="Raw GEE textile waste detections before hex-grid and YOLO filtering"
                   draggable="false"
                 />
@@ -223,10 +219,21 @@
             </div>
 
             <div class="atacama-locator-card">
+              <div class="gee-click-gate gee-click-gate--locator" id="maps-click-gate">
+                <span class="cp-card-tag mono">GOOGLE MAPS EMBED</span>
+                <p class="embed-consent-note">
+                  External content from Google. By clicking to load, your IP address and browser data will be transmitted to Google servers and cookies may be set. See our <a href="privacy.html">Privacy Policy</a> for details.
+                </p>
+                <button type="button" class="btn-cta-nav" onclick="loadGeeApp('maps')">
+                  Load Google Map →
+                </button>
+              </div>
               <iframe
-                src="https://maps.google.com/maps?q=Iquique,+Tarapaca,+Chile&z=5&output=embed"
+                id="google-map-iframe"
+                src="about:blank"
+                data-src="https://maps.google.com/maps?q=Iquique,+Tarapaca,+Chile&z=5&output=embed"
                 title="Google Map of Port of Iquique, Northern Chile"
-                loading="lazy"
+                style="display: none;"
                 referrerpolicy="no-referrer-when-downgrade"
                 allowfullscreen
               ></iframe>
@@ -242,24 +249,24 @@
               Aggregating ten years of annual detections into a 300-meter hexagonal grid shows that open-air dumping around Iquique and Alto Hospicio is not just growing, it is migrating deeper into the desert and splintering into smaller patches.
             </p>
             <ul class="cp-bullet-list">
-              <li><strong>Overall footprint almost doubled, dipped after the 2022 fire, then rebounded:</strong> Total detected surface area rose from 271,000 m² in 2017 to a peak of 548,000 m² in 2022. Following the major dump fire in 2022, detected area dipped to 468,000 m² in 2023 (with 16 hexes cleared, the largest single-year drop in the record), before rebounding to 519,000–528,000 m² in 2024–2025 (with 514,000 m² already recorded in partial 2026 data).</li>
-              <li><strong>Outward migration away from the urban edge:</strong> While detected waste closer to the port (the 5–10 km band) shrank from 45,900 m² in 2017 to 12,900 m² by 2025–2026, dumping farther inland (15–20 km out) surged from 370 m² to 64,900 m² over the same period. Across the decade, the area-weighted distance from the port moved outward from 10.8 km to 12.0 km, and spatial dispersion more than doubled from 1.37 km to 3.01 km.</li>
-              <li><strong>Consolidation at legacy cores, fragmentation at the perimeter:</strong> Distinct waste patches nearly tripled from 79 in 2017 to 217 in 2025, while the median waste footprint per active hex dropped from roughly 6,160 m² to 3,440 m². At the same time, the densest 10% of active hexes grew more packed (rising from 53% in 2017 to over 71% surface fill by 2026), showing that major legacy dumps persist while newer dumping splinters into scattered pockets along perimeter tracks.</li>
+              <li><strong>Overall footprint almost doubled, dipped after the 2022 fire, then rebounded:</strong> Total detected surface area rose from 291,000 m² in 2017 to a peak of 570,000 m² in 2022. Following the major dump fire in 2022, detected area dipped to 492,000 m² in 2023 (with 14 hexes cleared, the largest single-year drop in the record), before rebounding to 550,000–551,000 m² in 2024–2025 (with 530,000 m² already recorded in partial 2026 data).</li>
+              <li><strong>Outward migration away from the urban edge:</strong> While detected waste closer to the port (the 5–10 km band) shrank from 48,800 m² in 2017 to 26,000–27,000 m² by 2025–2026, dumping farther inland (15–20 km out) surged from 370 m² to 67,000 m² in 2025 (64,700 m² in partial 2026). Across the decade, the area-weighted distance from the port moved outward from 10.8 km to 11.9 km, and spatial dispersion more than doubled from 1.44 km to 3.08 km.</li>
+              <li><strong>Consolidation at legacy cores, fragmentation at the perimeter:</strong> Distinct waste patches grew nearly 2.5× from 100 in 2017 to 247 in 2025 (184 in partial 2026), while the median surface fill per active hex dropped from a 13.3% peak in 2018 to 6.1% by 2026. At the same time, the densest 10% of active hexes grew more packed (rising from 51.5% in 2017 to 64.7% surface fill by 2026), showing that major legacy dumps persist while newer dumping splinters into scattered pockets along perimeter tracks.</li>
             </ul>
           </div>
 
           <div class="atacama-stats-grid">
             <div class="stat-item">
-              <div class="stat-value mono">51.4 ha</div>
-              <div class="stat-label">Active 2026 footprint (+90% since 2017)</div>
+              <div class="stat-value mono">53.0 ha</div>
+              <div class="stat-label">Active 2026 footprint (+82% since 2017)</div>
             </div>
             <div class="stat-item">
-              <div class="stat-value mono">79 → 217</div>
-              <div class="stat-label">Distinct dump patches (2017–2025, +175% fragmentation)</div>
+              <div class="stat-value mono">100 → 247 patches</div>
+              <div class="stat-label">Distinct dump patches (2017–2025, +147% fragmentation)</div>
             </div>
             <div class="stat-item">
-              <div class="stat-value mono">0.04 → 6.49 ha</div>
-              <div class="stat-label">Deep-desert growth (15–20 km from port)</div>
+              <div class="stat-value mono">0.04 → 6.70 ha</div>
+              <div class="stat-label">Deep-desert growth (15–20 km from port, 2017–2025)</div>
             </div>
             <div class="stat-item">
               <div class="stat-value mono">92%</div>
@@ -305,7 +312,7 @@
               </div>
               <div class="trend-read-body">
                 <p>
-                  Each 300-meter hexagonal cell shows the share of ground covered by detected textile waste in a given year from 2017 to 2026, shaded from light peach (&lt;5% coverage) to deep crimson (80%+). The counter in the top right tracks the number of active cells and total detected footprint in square kilometers (for example, 0.271 km² equals 271,000 m²).
+                  Each 300-meter hexagonal cell shows the share of ground covered by detected textile waste in a given year from 2017 to 2026, shaded from light peach (&lt;5% coverage) to deep crimson (80%+). The counter in the top right tracks the number of active cells and total detected footprint in square kilometers (for example, 0.291 km² equals 291,000 m²).
                 </p>
                 <p>
                   Across the decade, the main dump site north of Alto Hospicio locks in as a dense crimson core, while newer dumping spreads outward into scattered clusters farther east along the inland road corridor and south toward Mollecita.
@@ -327,16 +334,16 @@
                 </tr>
               </thead>
               <tbody class="mono">
-                <tr><td>2017</td><td>27.1</td><td>25</td><td>6,160</td><td>10.78</td><td>1.37</td></tr>
+                <tr><td>2017</td><td>29.1</td><td>29</td><td>2,339</td><td>10.79</td><td>1.44</td></tr>
                 <tr><td>2018</td><td>34.9</td><td>28</td><td>7,790</td><td>10.97</td><td>1.05</td></tr>
-                <tr><td>2019</td><td>46.8</td><td>41</td><td>5,584</td><td>10.98</td><td>1.47</td></tr>
-                <tr><td>2020</td><td>41.4</td><td>46</td><td>2,978</td><td>11.25</td><td>1.69</td></tr>
-                <tr><td>2021</td><td>47.9</td><td>53</td><td>2,398</td><td>11.33</td><td>1.88</td></tr>
-                <tr><td>2022</td><td>54.8</td><td>56</td><td>2,767</td><td>11.57</td><td>2.42</td></tr>
-                <tr><td>2023</td><td>46.8</td><td>44</td><td>3,941</td><td>11.72</td><td>2.04</td></tr>
-                <tr><td>2024</td><td>51.9</td><td>47</td><td>2,749</td><td>11.93</td><td>2.47</td></tr>
-                <tr><td>2025</td><td>52.8</td><td>54</td><td>3,436</td><td>12.01</td><td>2.77</td></tr>
-                <tr><td>2026</td><td>51.4</td><td>48</td><td>3,537</td><td>12.02</td><td>3.01</td></tr>
+                <tr><td>2019</td><td>48.3</td><td>46</td><td>2,069</td><td>10.99</td><td>1.75</td></tr>
+                <tr><td>2020</td><td>42.6</td><td>48</td><td>2,978</td><td>11.19</td><td>1.86</td></tr>
+                <tr><td>2021</td><td>49.4</td><td>56</td><td>2,603</td><td>11.26</td><td>2.05</td></tr>
+                <tr><td>2022</td><td>57.0</td><td>61</td><td>2,274</td><td>11.48</td><td>2.58</td></tr>
+                <tr><td>2023</td><td>49.2</td><td>51</td><td>3,941</td><td>11.62</td><td>2.18</td></tr>
+                <tr><td>2024</td><td>55.0</td><td>57</td><td>3,341</td><td>11.83</td><td>2.58</td></tr>
+                <tr><td>2025</td><td>55.1</td><td>61</td><td>3,793</td><td>11.94</td><td>2.85</td></tr>
+                <tr><td>2026</td><td>53.0</td><td>53</td><td>3,555</td><td>11.94</td><td>3.08</td></tr>
               </tbody>
             </table>
             <p class="trend-table-note mono">
@@ -371,6 +378,9 @@
                 <span>Load Interactive Map</span>
                 <span class="mono">→</span>
               </button>
+              <p class="embed-consent-note">
+                External content from Google. By clicking to load, your IP address and browser data will be transmitted to Google servers and cookies may be set. See our <a href="privacy.html">Privacy Policy</a> for details.
+              </p>
             </div>
             <iframe
               id="gee-app-iframe"
@@ -425,8 +435,8 @@
                 <source src="assets/videos/Site9_Footprint_Changes.mp4" type="video/mp4" />
               </video>
               <div class="video-caption-bar mono">
-                <span>IGLESIA LA LUZ DEL MUNDO (2022–2026)</span>
-                <a href="assets/Iglesia_La_Luz_del_Mundo_GE_tour.kmz" download>Google Earth Tour (.kmz) ↓</a>
+                <span>NEAR IGLESIA LA LUZ DEL MUNDO (2022–2026)</span>
+                <a href="assets/Near_Iglesia_La_Luz_del_Mundo_GE_tour.kmz" download>Google Earth Tour (.kmz) ↓</a>
               </div>
             </div>
 
@@ -586,7 +596,7 @@
        ======================================================================== -->
   <footer class="site-footer mono">
     <div>WHEREONEARTH.FASHION // INDEPENDENT TEXTILE WASTE MONITORING — YITING (KAY) CHEN</div>
-    <div>POWERED BY GOOGLE EARTH ENGINE &amp; KOBOTOOLBOX</div>
+    <div>POWERED BY GOOGLE EARTH ENGINE &amp; KOBOTOOLBOX · <a href="privacy.html">Privacy Policy</a></div>
   </footer>
 
   <script src="config.js"></script>

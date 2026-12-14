@@ -3,12 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="robots" content="noindex, nofollow" />
   <title>Share Ground-Truth Photos — Where On Earth</title>
   <meta name="description" content="Submit geo-tagged ground photos of textile waste dump sites to calibrate satellite detections in the Atacama Desert and worldwide." />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
   <link rel="stylesheet" href="styles.css" />
 </head>
@@ -90,6 +86,9 @@
               <span>Load Interactive Map</span>
               <span class="mono">→</span>
             </button>
+            <p class="embed-consent-note">
+              External content from Google. By clicking to load, your IP address and browser data will be transmitted to Google servers and cookies may be set. See our <a href="privacy.html">Privacy Policy</a> for details.
+            </p>
           </div>
 
           <iframe
@@ -115,11 +114,26 @@
 
         <!-- Panel B: Direct KoboToolbox Enketo Form -->
         <div id="report-kobo-panel" style="display: none;">
+          <div class="gee-click-gate gee-click-gate--app2" id="kobo-click-gate">
+            <span class="cp-card-tag mono">EXTERNAL FIELD PHOTO FORM</span>
+            <h3>KoboToolbox Submission Form</h3>
+            <p>
+              Drop a pin on the map, attach a geo-tagged ground photo, and add context for the site.
+            </p>
+            <button type="button" class="btn-cta-large" onclick="loadGeeApp('kobo')">
+              <span>Load Submission Form</span>
+              <span class="mono">→</span>
+            </button>
+            <p class="embed-consent-note">
+              External form hosted by KoboToolbox (ee.kobotoolbox.org). By clicking to load, your IP address, browser data, and any photos or coordinates you submit will be transmitted to KoboToolbox, and cookies or browser storage may be used. See our <a href="privacy.html">Privacy Policy</a> for details.
+            </p>
+          </div>
           <iframe
             id="kobo-live-iframe"
             class="kobo-embed-frame"
             src="about:blank"
             title="KoboToolbox Dump Site Report Form"
+            style="display: none;"
           ></iframe>
         </div>
       </div>
@@ -160,7 +174,7 @@
 
   <footer class="site-footer mono">
     <div>WHEREONEARTH.FASHION // INDEPENDENT TEXTILE WASTE MONITORING — YITING (KAY) CHEN</div>
-    <div>POWERED BY GOOGLE EARTH ENGINE &amp; KOBOTOOLBOX</div>
+    <div>POWERED BY GOOGLE EARTH ENGINE &amp; KOBOTOOLBOX · <a href="privacy.html">Privacy Policy</a></div>
   </footer>
 
   <script src="config.js"></script>

@@ -23,6 +23,22 @@ function loadGeeApp(which) {
       iframe.src = CFG.APP2_SUBMIT_DUMP_URL;
       iframe.style.display = 'block';
     }
+  } else if (which === 'maps') {
+    const gate = document.getElementById('maps-click-gate');
+    const iframe = document.getElementById('google-map-iframe');
+    if (gate) gate.style.display = 'none';
+    if (iframe && iframe.dataset.src) {
+      iframe.src = iframe.dataset.src;
+      iframe.style.display = 'block';
+    }
+  } else if (which === 'kobo' && CFG.KOBO_FORM_URL) {
+    const gate = document.getElementById('kobo-click-gate');
+    const iframe = document.getElementById('kobo-live-iframe');
+    if (gate) gate.style.display = 'none';
+    if (iframe) {
+      iframe.src = CFG.KOBO_FORM_URL;
+      iframe.style.display = 'block';
+    }
   }
 }
 
@@ -37,12 +53,7 @@ function initSiteWiring() {
     linkedinLink.href = CFG.LINKEDIN_URL;
   }
 
-  // Page 2: KoboToolbox & GEE App 2 (click-gated)
-  const koboIframe = document.getElementById('kobo-live-iframe');
-  if (koboIframe && CFG.KOBO_FORM_URL) {
-    koboIframe.src = CFG.KOBO_FORM_URL;
-  }
-
+  // Page 2: GEE App 2 & KoboToolbox (both click-gated)
   const app2Gate = document.getElementById('app2-click-gate');
   const app2Pending = document.getElementById('app2-pending-notice');
   if (app2Gate || app2Pending) {
@@ -52,24 +63,6 @@ function initSiteWiring() {
       setReportMode('app2');
     } else {
       setReportMode('kobo');
-    }
-  }
-
-  // Optional Cloudflare Turnstile widget for Contact form
-  if (CFG.TURNSTILE_SITE_KEY) {
-    const container = document.getElementById('turnstile-container');
-    if (container) {
-      const widget = document.createElement('div');
-      widget.className = 'cf-turnstile';
-      widget.setAttribute('data-sitekey', CFG.TURNSTILE_SITE_KEY);
-      widget.setAttribute('data-theme', 'dark');
-      container.appendChild(widget);
-
-      const script = document.createElement('script');
-      script.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js';
-      script.async = true;
-      script.defer = true;
-      document.head.appendChild(script);
     }
   }
 }
@@ -263,10 +256,6 @@ async function handleContactSubmit(event) {
     };
     if (CFG.WEB3FORMS_ACCESS_KEY) {
       payload.access_key = CFG.WEB3FORMS_ACCESS_KEY;
-    }
-    const turnstileToken = event.target.querySelector('[name="cf-turnstile-response"]')?.value;
-    if (turnstileToken) {
-      payload['cf-turnstile-response'] = turnstileToken;
     }
 
     try {

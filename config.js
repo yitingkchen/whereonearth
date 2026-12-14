@@ -18,8 +18,6 @@ window.SITE_CONFIG = {
   // No personal email is exposed in client-side code.
   CONTACT_FORM_ENDPOINT: 'https://api.web3forms.com/submit',
   WEB3FORMS_ACCESS_KEY: 'e1cfd92e-d501-4689-970e-6dbafb54d8a5',
-  // Optional Cloudflare Turnstile site key for bot protection (when using Formspree/Web3Forms)
-  TURNSTILE_SITE_KEY: '0x4AAAAAAGps0I_-HQKPSX6P',
   // Optional lightweight preview passcode (set to '' to make site public)
   PREVIEW_PASSCODE: '',
   LINKEDIN_URL: 'https://www.linkedin.com/in/kay-chen-921b99/',
